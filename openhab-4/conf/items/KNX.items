@@ -1,0 +1,128 @@
+Group gKNX	"KNX Objekte"	<knx>
+Group:Number:MAX gCistern 	"Zisterne [%d %%]"	<cistern>	(gOutdoor) 
+
+/* Lights */
+Switch Light_DG_Alles				"DG Alle Lampen"	<light>	(gDG, gKNX)  					{ channel="knx:device:bridge:knx_device:Light_DG_Alles" } 
+Switch Light_DG_Bad_Decke 			"DG Bad Decke"		<light>	(gDG_Bad, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_DG_Bad_Decke" }
+Switch Light_DG_Bad_Wand 			"DG Bad Wand" 		<light>	(gDG_Bad, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_DG_Bad_Wand" }
+Switch Light_DG_NOzimmer_Decke	 	"DG Nils Decke" 	<light>	(gDG_NOzimmer, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_DG_NOzimmer_Decke" }
+Switch Light_DG_Gaestezimmer_Decke	"DG Gäste Decke" 	<light>	(gDG_GZ, gLights, gKNX)  		{ channel="knx:device:bridge:knx_device:Light_DG_Gaestezimmer_Decke" }
+Switch Light_DG_SOzimmer_Decke	 	"DG Lucie Decke" 	<light>	(gDG_SOzimmer, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_DG_SOzimmer_Decke" }
+Switch Light_DG_SWzimmer_Decke	 	"DG Amélie Decke" 	<light>	(gDG_SWzimmer, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_DG_SWzimmer_Decke" }
+Switch Light_DG_Galerie_Decke 		"DG Galerie Decke"	<light>	(gDG_Galerie, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_DG_Galerie_Decke" }
+Switch Light_DG_Galerie_Wand 		"DG Galerie Wand" 	<light>	(gDG_Galerie, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_DG_Galerie_Wand" }
+
+Switch Light_DG_Treppe	 			"Treppe ins Dach" 	<light>	(gDG, gEG, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_DG_Treppe" }
+
+Switch Light_EG_Alles				"Alle Lampen"		<light>	(gEG, gKNX)   					{ channel="knx:device:bridge:knx_device:Light_EG_Alles" }
+Switch Light_EG_Buero_Decke1		"EG Büro Decke 1" 	<light>	(gEG_Buero, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_Buero_Decke1" }
+Switch Light_EG_Buero_Decke2		"EG Büro Decke 2" 	<light>	(gEG_Buero, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_Buero_Decke2" }
+Switch Light_EG_WC_Wand	 			"EG WC Wand" 		<light>	(gEG_WC, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_WC_Wand" }
+Switch Light_EG_Bad_Decke			"EG Bad Decke" 		<light>	(gEG_Bad, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_Bad_Decke" }
+Switch Light_EG_Bad_Wand			"EG Bad Wand" 		<light>	(gEG_Bad, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_Bad_Wand" }
+Switch Light_EG_SZ_Decke			"EG SZ Decke" 		<light>	(gEG_SZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_SZ_Decke" }
+Switch Light_EG_SZ_Wand				"EG SZ Wand" 		<light>	(gEG_SZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_SZ_Wand" }
+Switch Light_EG_SZ_Schrank			"EG SZ Schrank" 	<light>	(gEG_SZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_SZ_Schrank" }
+Switch Light_EG_KuecheTheke		 	"EG Küche Theke" 	<light>	(gEG_Kueche, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_KuecheTheke" }
+Switch Light_EG_KuecheDecke		 	"EG Küche Decke" 	<light>	(gEG_Kueche, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_KuecheDecke" }
+Switch Light_EG_EZ_Tisch 			"EG EZ Tisch" 		<light>	(gEG_EZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_EZ_Tisch" }
+Switch Light_EG_WZ_Decke1			"EG WZ Decke" 		<light>	(gEG_WZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_WZ_Decke1" }
+Switch Light_EG_WZ_Decke2			"EG WZ Decke" 		<light>	(gEG_WZ, gLights, gKNX)			{ channel="knx:device:bridge:knx_device:Light_EG_WZ_Decke2" }
+Switch Light_EG_Flur		 		"EG Flur Decke" 	<light>	(gEG_Flur, gLights, gKNX)		{ channel="knx:device:bridge:knx_device:Light_EG_Flur" }
+
+Switch Light_UG_Treppe	 			"Treppe in den Keller" 	<light>	(gUG, gEG, gLights, gKNX)	{ channel="knx:device:bridge:knx_device:Light_UG_Treppe" }
+
+Switch Light_Aussen_Hof 			"Garage" 	<outdoorlight>	(gOutdoor, gLights, gKNX) 		{ channel="knx:device:bridge:knx_device:Light_Aussen_Hof" }
+Switch Light_Aussen_Terrasse		"Terrasse" 	<outdoorlight>	(gOutdoor, gLights, gKNX) 		{ channel="knx:device:bridge:knx_device:Light_Aussen_Terrasse" }
+Switch Light_Aussen_Haustuer		"Haustür"	<outdoorlight>	(gOutdoor, gLights, gKNX) 		{ channel="knx:device:bridge:knx_device:Light_Aussen_Haustuer" }
+Switch Light_Aussen_Balkon			"Balkon"	<outdoorlight>	(gOutdoor, gLights, gKNX) 		{ channel="knx:device:bridge:knx_device:Light_Aussen_Balkon" }
+Switch Light_Aussen_Nord			"Nord"		<outdoorlight>	(gOutdoor, gLights, gKNX) 		{ channel="knx:device:bridge:knx_device:Light_Aussen_Nord" }
+
+Contact Light_Aussen_TerrasseReturn	"Terrasse Return" 	<outdoorlight>	(gKNX) 					{ channel="knx:device:bridge:knx_device:Light_Aussen_TerrasseReturn" }
+Contact Light_Aussen_HofReturn		"Garage Return" 	<outdoorlight>	(gKNX) 					{ channel="knx:device:bridge:knx_device:Light_Aussen_HofReturn" }
+Contact Light_Aussen_EingangReturn	"Haustür Return" 	<outdoorlight>	(gKNX) 					{ channel="knx:device:bridge:knx_device:Light_Aussen_EingangReturn" }
+Contact Light_Aussen_NordReturn		"Balkon Return" 	<outdoorlight>	(gKNX) 					{ channel="knx:device:bridge:knx_device:Light_Aussen_NordReturn" }
+
+/* Helligkeitssensoren */
+Contact Luminosity_Aussen_Hof		"Garage Helligkeitssensor [MAP(deLuminosity.map):%s]" 	<daynight>	(gOutdoor, gKNX) { channel="knx:device:bridge:knx_device:Luminosity_Aussen_Hof" }
+Contact Luminosity_Aussen_Terrasse	"Terrasse Helligkeitssensor [MAP(deLuminosity.map):%s]"	<daynight>	(gOutdoor, gKNX) { channel="knx:device:bridge:knx_device:Luminosity_Aussen_Terrasse" }
+Contact Luminosity_Aussen_Haustuer	"Haustür Helligkeitssensor [MAP(deLuminosity.map):%s]" 	<daynight>	(gOutdoor, gKNX) { channel="knx:device:bridge:knx_device:Luminosity_Aussen_Haustuer" }
+Contact Luminosity_Aussen_Balkon	"Balkon Helligkeitssensor [MAP(deLuminosity.map):%s]" 	<daynight>	(gOutdoor, gKNX) { channel="knx:device:bridge:knx_device:Luminosity_Aussen_Balkon" }
+
+Switch DarkBright					"Dunkel/Hell"											<daynight>	(gOutdoor, gKNX) { channel="knx:device:bridge:knx_device:DarkBright" }
+
+/* Steckdosen */
+Switch Plug_EG_WZ1 				"WZ Steckdosen Nord"	<poweroutlet> (gEG_WZ, gSockets, gKNX)				{ channel="knx:device:bridge:knx_device:Plug_EG_WZ1" }
+Switch Plug_EG_WZ2 				"WZ Steckdosen Süd" 	<poweroutlet> (gEG_WZ, gSockets, gKNX)				{ channel="knx:device:bridge:knx_device:Plug_EG_WZ2" }
+Switch Plug_EG_Kueche	 		"Dunstabzughaube" 		<poweroutlet> (gEG_Kueche, gKNX)					{ channel="knx:device:bridge:knx_device:Plug_EG_Kueche" }
+//Switch Plug_EG_Buero	 		"Büro Steckdosen" 		<poweroutlet> (gEG_Buero, gSockets, gKNX)			{ channel="knx:device:bridge:knx_device:Plug_EG_Buero" }
+
+Switch Plug_DG_Galerie 			"Galerie Steckdosen" 	<poweroutlet> (gDG_Galerie, gSockets, gKNX)			{ channel="knx:device:bridge:knx_device:Plug_DG_Galerie" }
+Switch Plug_DG_NOzimmer		 	"Nils Steckdosen" 		<poweroutlet> (gDG_NOzimmer, gSockets, gKNX)		{ channel="knx:device:bridge:knx_device:Plug_DG_NOzimmer" }
+Switch Plug_DG_Gaestezimmer		"Gäste Steckdosen" 		<poweroutlet> (gDG_GZ, gSockets, gKNX)				{ channel="knx:device:bridge:knx_device:Plug_DG_Gaestezimmer" }
+Switch Plug_DG_SOzimmer	 		"Lucie Steckdosen" 		<poweroutlet> (gDG_SOzimmer, gSockets, gKNX)		{ channel="knx:device:bridge:knx_device:Plug_DG_SOzimmer" }
+Switch Plug_DG_SWzimmer	 		"Amélie Steckdosen" 	<poweroutlet> (gDG_SWzimmer, gSockets, gKNX)		{ channel="knx:device:bridge:knx_device:Plug_DG_SWzimmer" }
+
+Switch Plug_Aussen_Terrasse		"Steckdose Terrasse" 	<poweroutlet> (gOutdoor, gSockets, gKNX)			{ channel="knx:device:bridge:knx_device:Plug_Aussen_Terrasse" }
+Switch Aussen_Terrasse_Aus		"Terrassenlicht aus" 	<outdoorlight>	(gOutdoor, gKNX)					{ channel="knx:device:bridge:knx_device:Aussen_Terrasse_Aus" }
+Switch Aussen_Terrasse_Ein		"Terrassenlicht ein" 	<outdoorlight>	(gOutdoor, gKNX)					{ channel="knx:device:bridge:knx_device:Aussen_Terrasse_Ein" }
+Switch EG_HaustuerSchloss		"Haustürschloss öffnen" <lock> (gEG_Flur, gDoors, gKNX)						{ channel="knx:device:bridge:knx_device:EG_HaustuerSchloss" }
+
+/* Rollershutters */
+Rollershutter Rollladen_WohnEsszimmer "Alle Rollläden"		<rollershutter>	(gShutters, gKNX) 				{ channel="knx:device:bridge:knx_device:Rollladen_WohnEsszimmer" }
+Rollershutter Rollladen_EG_Buero	"Büro  [%d %%]"			<rollershutter>	(gEG_Buero, gShutters, gKNX)	{ channel="knx:device:bridge:knx_device:Rollladen_EG_Buero" }
+Rollershutter Rollladen_EG_WC		"WC [%d %%]"			<rollershutter>	(gEG_WC, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_WC" }
+Rollershutter Rollladen_EG_Bad		"Bad [%d %%]"			<rollershutter>	(gEG_Bad, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_Bad" }
+Rollershutter Rollladen_EG_SZ_F		"SZ Fenster [%d %%]"	<rollershutter>	(gEG_SZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_SZ_F" }
+Rollershutter Rollladen_EG_SZ_T		"SZ Tür [%d %%]"		<rollershutter>	(gEG_SZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_SZ_T" }
+Rollershutter Rollladen_EG_Kueche	"Küche [%d %%]"			<rollershutter>	(gEG_Kueche, gShutters, gKNX)	{ channel="knx:device:bridge:knx_device:Rollladen_EG_Kueche" }
+Rollershutter Rollladen_EG_EZ_O 	"EZ Ost [%d %%]"		<rollershutter>	(gEG_EZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_EZ_O" }
+Rollershutter Rollladen_EG_EZ_S		"EZ Süd [%d %%]"		<rollershutter>	(gEG_EZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_EZ_S" }
+Rollershutter Rollladen_EG_EZ_T 	"EZ Tür [%d %%]"		<rollershutter>	(gEG_EZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_EZ_T" }
+Rollershutter Rollladen_EG_EZ_Markise 	"EZ Markise [%d %%]"	<markise>	(gEG_EZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_EZ_Markise" }
+Rollershutter Rollladen_EG_WZ_T 	"WZ Tür [%d %%]"		<rollershutter>	(gEG_WZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_WZ_T" }
+Rollershutter Rollladen_EG_WZ_S 	"WZ Süd [%d %%]"		<rollershutter>	(gEG_WZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_WZ_S" }
+Rollershutter Rollladen_EG_WZ_W		"WZ West [%d %%]"		<rollershutter>	(gEG_WZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_WZ_W" }
+Rollershutter Rollladen_EG_WZ_Markise 	"WZ Markise [%d %%]"	<markise>	(gEG_WZ, gShutters, gKNX)		{ channel="knx:device:bridge:knx_device:Rollladen_EG_WZ_Markise" }
+
+Rollershutter Rollladen_DG_Galerie	"Rollladen Dachfenster"	<rollershutter>	(gDG_Galerie, gShutters, gKNX)	{ channel="knx:device:bridge:knx_device:Rollladen_DG_Galerie" }
+Rollershutter Window_DG_Galerie		"Dachfenster"			<contact>		(gDG_Galerie, gShutters, gKNX)	{ channel="knx:device:bridge:knx_device:Window_DG_GalerieO" }
+
+Switch ShuttersOpen					"Rollläden öffnen"		<rollershutter>	(gEG)
+Switch ShuttersClose				"Rollläden schließen"	<rollershutter>	(gEG)
+
+/* Windows */
+//Contact Window_DG_Bad 				"DG Bad [MAP(de.map):%s]"				(gDG_Bad, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_DG_Bad" }
+//Contact Window_DG_NOzimmer 			"DG Zimmer Nils [MAP(de.map):%s]"		(gDG_NOzimmer, gWindows, gKNX)	{ channel="knx:device:bridge:knx_device:Window_DG_NOzimmer" }
+Contact Window_DG_GZ			 	"DG Gästezimmer [MAP(de.map):%s]"		(gDG_GZ, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_DG_GZ" }
+Contact Window_DG_SOzimmer 			"DG Zimmer Lucie [MAP(de.map):%s]"		(gDG_SOzimmer, gWindows, gKNX)	{ channel="knx:device:bridge:knx_device:Window_DG_SOzimmer" }
+Contact Window_DG_SWzimmer 			"DG Zimmer Amélie [MAP(de.map):%s]"		(gDG_SWzimmer, gWindows, gKNX)	{ channel="knx:device:bridge:knx_device:Window_DG_SWzimmer" }
+
+Contact Door_EG_Haustuer			"Haustür [MAP(de.map):%s]"	<frontdoor>	(gEG_Flur, gDoors, gKNX)		{ channel="knx:device:bridge:knx_device:Door_EG_Haustuer" }
+Contact Lock_EG_Haustuer			"EG Haustür Schloss [MAP(hmContact.map):%s]" <lock>	(gEG_Flur, gDoors, gKNX)	{ channel="knx:device:bridge:knx_device:Door_EG_HaustuerLocked" }
+Contact Window_EG_Buero_L 			"EG Bürofenster links [MAP(de.map):%s]"	(gEG_Buero, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_Buero_L" }
+Contact Window_EG_Buero_R			"EG Bürofenster rechts [MAP(de.map):%s]"	(gEG_Buero, gWindows, gKNX)	{ channel="knx:device:bridge:knx_device:Window_EG_Buero_R" }
+Contact Window_EG_WC 				"EG WC [MAP(de.map):%s]"				(gEG_WC, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_WC" }
+Contact Window_EG_Bad				"EG Bad [MAP(de.map):%s]"				(gEG_Bad, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_Bad" }
+Contact Window_EG_SZ_L				"EG SZ Fenster links [MAP(de.map):%s]"	(gEG_SZ, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_SZ_L" }
+Contact Window_EG_SZ_R				"EG SZ Fenster rechts[MAP(de.map):%s]"	(gEG_SZ, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_SZ_R" }
+Contact Door_EG_SZ					"EG SZ Tür [MAP(de.map):%s]"		<door>	(gEG_SZ, gDoors, gKNX) 		{ channel="knx:device:bridge:knx_device:Door_EG_SZ" }
+Contact Window_EG_Kueche 			"EG Küche [MAP(de.map):%s]"				(gEG_Kueche, gWindows, gKNX)	{ channel="knx:device:bridge:knx_device:Window_EG_Kueche" }
+Contact Window_EG_EZ				"EG EZ Fenster [MAP(de.map):%s]"		(gEG_EZ, gWindows, gKNX)		{ channel="knx:device:bridge:knx_device:Window_EG_EZ" }
+Contact Door_EG_EZ					"EG EZ Tür [MAP(de.map):%s]"		<door>	(gEG_EZ, gDoors, gKNX)		{ channel="knx:device:bridge:knx_device:Door_EG_EZ" }
+Contact Door_EG_WZ 					"EG WZ Schiebetür [MAP(de.map):%s]"	<door>	(gEG_WZ, gDoors, gKNX)		{ channel="knx:device:bridge:knx_device:Door_EG_WZ" }
+
+Contact Door_UG_Hobbyraum			"Hobbyraumtür [MAP(de.map):%s]"	<door>	(gUG_Keller, gDoors, gKNX) 		{ channel="knx:device:bridge:knx_device:Door_UG_Hobbyraum" }
+Contact Door_UG_Keller				"Kellertür [MAP(de.map):%s]"	<door>	(gUG_Keller, gDoors, gKNX) 		{ channel="knx:device:bridge:knx_device:Door_UG_Keller" }
+Contact Window_UG_L					"Kellerfenster links [MAP(de.map):%s]"	(gUG_Keller, gWindows, gKNX) 	{ channel="knx:device:bridge:knx_device:Window_UG_L" }
+Contact Window_UG_R					"Kellerfenster rechts [MAP(de.map):%s]"	(gUG_Keller, gWindows, gKNX) 	{ channel="knx:device:bridge:knx_device:Window_UG_R" }
+
+
+/* Zisterne */
+Number Cistern_LevelRaw	"Zisterne Füllhöhe roh [%.2f] (0..20000)"	<cistern>	(gOutdoor, gCistern, gKNX)	{ channel="knx:device:bridge:knx_device:Cistern_Level" }
+Number Cistern_LevelRawMax	"Zisterne LevelRawMax [%.2f]"		<cistern>	(gCistern)
+Number Cistern_LevelRawMin	"Zisterne LevelRawMin [%.2f]"		<cistern>	(gCistern)
+Number Cistern_Level	"Zisterne Füllhöhe [%.2f m]"			<cistern>	(gOutdoor, gCistern, gKNX)
+Number Cistern_Percent	"Zisterne Level [%.1f %%]"				<cistern>	(gOutdoor, gCistern, gKNX)
+Number Cistern_m3		"Zisterne Füllvolumen [%.2f m3]"		<cistern>	(gOutdoor, gCistern, gKNX)	
+Switch Cistern_Error	"Zisterne Error [MAP(cistern.map):%s]"	<cistern>	(gCistern, gKNX)	{ channel="knx:device:bridge:knx_device:Cistern_Error" }

@@ -1,0 +1,6 @@
+Bridge openweathermap:weather-api:api "OpenWeatherMap Account" [apikey="bdca29271406259527367adbc8dd218af", refreshInterval=30, language="de", apiVersion="3.0"] {
+    Thing weather-and-forecast local "Local Weather And Forecast" [location="48.850336707351715,8.93706161650014", forecastHours=0, forecastDays=2]
+}
+
+
+

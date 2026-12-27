@@ -1,0 +1,355 @@
+
+rule "HeatingAUTO at System Shut down/started for security"
+when
+	System started
+then
+	callScript("HeatingAUTO")
+	callScript("HeatingAUTO_UG")
+end
+
+//
+// Heating
+// show Soll/Ist values
+//
+
+// Create string for set/get heating temperatures
+rule "DG_Bad set/get heating temperatures"
+when
+	Item Heating_DG_Bad_GetTemp changed or
+	Item Heating_DG_Bad_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_Bad_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_Bad_SetTemp.state.format("%.1f") }
+	if (Heating_DG_Bad_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_Bad_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_Bad_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "DG_Galerie set/get heating temperatures"
+when
+	Item Heating_DG_Galerie_GetTemp changed or
+	Item Heating_DG_Galerie_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_Galerie_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_Galerie_SetTemp.state.format("%.1f") }
+	if (Heating_DG_Galerie_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_Galerie_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_Galerie_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "DG_GZ set/get heating temperatures"
+when
+	Item Heating_DG_GZ_GetTemp changed or
+	Item Heating_DG_GZ_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_GZ_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_GZ_SetTemp.state.format("%.1f") }
+	if (Heating_DG_GZ_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_GZ_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_GZ_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "DG_NO set/get heating temperatures"
+when
+	Item Heating_DG_NOzimmer_GetTemp changed or
+	Item Heating_DG_NOzimmer_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_NOzimmer_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_NOzimmer_SetTemp.state.format("%.1f") }
+	if (Heating_DG_NOzimmer_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_NOzimmer_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_NOzimmer_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "DG_SO set/get heating temperatures"
+when
+	Item Heating_DG_SOzimmer_GetTemp changed or
+	Item Heating_DG_SOzimmer_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_SOzimmer_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_SOzimmer_SetTemp.state.format("%.1f") }
+	if (Heating_DG_SOzimmer_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_SOzimmer_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_SOzimmer_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "DG_SW set/get heating temperatures"
+when
+	Item Heating_DG_SWzimmer_GetTemp changed or
+	Item Heating_DG_SWzimmer_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_DG_SWzimmer_SetTemp.state instanceof Number) { tempStrSet = Heating_DG_SWzimmer_SetTemp.state.format("%.1f") }
+	if (Heating_DG_SWzimmer_GetTemp.state instanceof Number) { tempStrGet = Heating_DG_SWzimmer_GetTemp.state.format("%.1f") }
+	
+	Heating_DG_SWzimmer_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_Flur set/get heating temperatures"
+when
+	Item Heating_EG_Flur_GetTemp changed or
+	Item Heating_EG_Flur_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_Flur_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_Flur_SetTemp.state.format("%.1f") }
+	if (Heating_EG_Flur_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_Flur_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_Flur_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_Buero set/get heating temperatures"
+when
+	Item Heating_EG_Buero_GetTemp changed or
+	Item Heating_EG_Buero_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_Buero_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_Buero_SetTemp.state.format("%.1f") }
+	if (Heating_EG_Buero_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_Buero_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_Buero_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// continue heating in office after 21h00 if light is on
+rule "EG_Buero continue heating after 21h00 if light is on"
+when
+	Time cron "0 1/5 21-23 * * ?" or
+	Time cron "0 1/5 0-6 * * ?"
+then
+	if (Light_EG_Buero_Decke1.state == ON) {
+		if ((Window_EG_Buero_L.state == OPEN) || (Window_EG_Buero_R.state == OPEN)) { 
+			Heating_EG_Buero_SetModeManual.sendCommand(4.5)
+			logInfo("INFO","EG_Buero in MANUAL mode with 4.5°C")
+		} else {
+			Heating_EG_Buero_SetModeManual.sendCommand(21.0)
+			logInfo("INFO","EG_Buero in MANUAL mode with 21.0°C")
+		}	
+	} else {
+		Heating_EG_Buero_SetModeAuto.sendCommand(ON)
+		logInfo("INFO","EG_Buero in AUTO mode")
+	}
+end
+
+
+// Create string for set/get heating temperatures
+rule "EG_WC set/get heating temperatures"
+when
+	Item Heating_EG_WC_GetTemp changed or
+	Item Heating_EG_WC_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_WC_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_WC_SetTemp.state.format("%.1f") }
+	if (Heating_EG_WC_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_WC_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_WC_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_Bad set/get heating temperatures"
+when
+	Item Heating_EG_Bad_GetTemp changed or
+	Item Heating_EG_Bad_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_Bad_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_Bad_SetTemp.state.format("%.1f") }
+	if (Heating_EG_Bad_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_Bad_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_Bad_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_SZ set/get heating temperatures"
+when
+	Item Heating_EG_SZ_GetTemp changed or
+	Item Heating_EG_SZ_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_SZ_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_SZ_SetTemp.state.format("%.1f") }
+	if (Heating_EG_SZ_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_SZ_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_SZ_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_WZ set/get heating temperatures"
+when
+	Item Heating_EG_WZ_GetTemp changed or
+	Item Heating_EG_WZ_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_WZ_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_WZ_SetTemp.state.format("%.1f") }
+	if (Heating_EG_WZ_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_WZ_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_WZ_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_EZ_O set/get heating temperatures"
+when
+	Item Heating_EG_EZ_O_GetTemp changed or
+	Item Heating_EG_EZ_O_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_EZ_O_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_EZ_O_SetTemp.state.format("%.1f") }
+	if (Heating_EG_EZ_O_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_EZ_O_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_EZ_O_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "EG_EZ_S set/get heating temperatures"
+when
+	Item Heating_EG_EZ_S_GetTemp changed or
+	Item Heating_EG_EZ_S_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_EG_EZ_S_SetTemp.state instanceof Number) { tempStrSet = Heating_EG_EZ_S_SetTemp.state.format("%.1f") }
+	if (Heating_EG_EZ_S_GetTemp.state instanceof Number) { tempStrGet = Heating_EG_EZ_S_GetTemp.state.format("%.1f") }
+	
+	Heating_EG_EZ_S_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_Bad set/get heating temperatures"
+when
+	Item Heating_UG_Bad_GetTemp changed or
+	Item Heating_UG_Bad_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_Bad_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_Bad_SetTemp.state.format("%.1f") }
+	if (Heating_UG_Bad_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_Bad_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_Bad_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_SZ set/get heating temperatures"
+when
+	Item Heating_UG_SZ_GetTemp changed or
+	Item Heating_UG_SZ_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_SZ_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_SZ_SetTemp.state.format("%.1f") }
+	if (Heating_UG_SZ_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_SZ_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_SZ_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_Flur set/get heating temperatures"
+when
+	Item Heating_UG_Flur_GetTemp changed or
+	Item Heating_UG_Flur_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_Flur_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_Flur_SetTemp.state.format("%.1f") }
+	if (Heating_UG_Flur_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_Flur_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_Flur_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_Kueche set/get heating temperatures"
+when
+	Item Heating_UG_Kueche_GetTemp changed or
+	Item Heating_UG_Kueche_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_Kueche_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_Kueche_SetTemp.state.format("%.1f") }
+	if (Heating_UG_Kueche_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_Kueche_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_Kueche_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_WZ_O set/get heating temperatures"
+when
+	Item Heating_UG_WZ_O_GetTemp changed or
+	Item Heating_UG_WZ_O_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_WZ_O_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_WZ_O_SetTemp.state.format("%.1f") }
+	if (Heating_UG_WZ_O_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_WZ_O_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_WZ_O_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+
+// Create string for set/get heating temperatures
+rule "UG_WZ_S set/get heating temperatures"
+when
+	Item Heating_UG_WZ_S_GetTemp changed or
+	Item Heating_UG_WZ_S_SetTemp changed or
+	System started
+then
+	var String tempStrSet = "-"
+	var String tempStrGet = "-"
+	
+	if (Heating_UG_WZ_S_SetTemp.state instanceof Number) { tempStrSet = Heating_UG_WZ_S_SetTemp.state.format("%.1f") }
+	if (Heating_UG_WZ_S_GetTemp.state instanceof Number) { tempStrGet = Heating_UG_WZ_S_GetTemp.state.format("%.1f") }
+	
+	Heating_UG_WZ_S_Get_SetTemp.postUpdate(tempStrSet + " °C / " + tempStrGet + " °C")
+end
+

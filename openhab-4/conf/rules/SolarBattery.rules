@@ -1,0 +1,228 @@
+
+/*rule "If SB_ChargingRaw changed"
+when
+	Item SB_ChargingRaw changed
+then
+	if ((SB_ChargingRaw.state as Number) < 0.intValue) {
+		SB_Charging.postUpdate(-1.intValue * (SB_ChargingRaw.state as Number))
+		SB_UnCharging.postUpdate(0.intValue)
+	} else {
+		SB_Charging.postUpdate(0.intValue)
+		SB_UnCharging.postUpdate(SB_ChargingRaw.state)
+	}
+end
+*/
+
+/*
+rule "If SB_PVinjectionRaw changed"
+when
+	Item SB_PVinjectionRaw changed
+then
+	if ((SB_PVinjectionRaw.state as Number) < 0.intValue) {
+		SB_GridSupply.postUpdate(-1.intValue * (SB_PVinjectionRaw.state as Number))
+		SB_GridFeedIn.postUpdate(0.intValue)
+	} else {
+		SB_GridSupply.postUpdate(0.intValue)
+		SB_GridFeedIn.postUpdate(SB_PVinjectionRaw.state)
+	}
+end
+*/
+
+
+/*
+rule "Initialisierung SB-values"
+when 
+	System started
+then
+
+	SB_ConsumptionPerYear.postUpdate(0.0)
+	SB_ConsumptionEverMax.postUpdate(0.0)
+	SB_PVenergyPerYear.postUpdate(0.0)
+	SB_PVenergyEverMax.postUpdate(0.0)
+	SB_ConsumptionPeakToday.postUpdate(0)
+	SB_ConsumptionPeakPerYear.postUpdate(0)
+	SB_ConsumptionPeakEverMax.postUpdate(0)
+end
+*/
+	
+
+rule "Reset SolarBattery values per day at midnight"
+when
+	Time cron "0 0 0 * * ?"
+then
+	logInfo("INFO","Reset dayly max SolarBattery values")
+	SB_ConsumptionToday.postUpdate(0)
+	SB_ConsumptionPeakToday.postUpdate(0)
+	SB_PVenergyToday.postUpdate(0)
+	SB_PVpowerToday.postUpdate(0)
+end	
+
+rule "Reset yearly max SolarBattery "
+when
+	Time cron "0 0 0 1 1 ? *"
+then
+	logInfo("INFO","Reset yearly max SolarBattery values")
+	SB_ConsumptionPerYear.postUpdate(0)
+	SB_ConsumptionPeakPerYear.postUpdate(0)
+	SB_PVenergyPerYear.postUpdate(0)
+	SB_PVpowerPerYear.postUpdate(0)
+end
+
+
+rule "Set max PVenergyToday per day"
+when
+	Item SB_PVpower received update
+then
+	if (!(SB_PVenergyToday.state instanceof Number)) {
+		SB_PVenergyToday.postUpdate((SB_PVpower.maximumSince(now.withHour(0)).state as Number) / 1000.0)
+	}
+	// alle 30s kommt ein neuer Wert --> 2 * 60 = 120
+	// außerdem W in kW umrechnen --> / 1000
+	//logInfo("INFO","Energy product per day: " + SB_PVpower.state.toString + " >? " + SB_PVenergyToday.state.toString)
+	SB_PVenergyToday.postUpdate((SB_PVenergyToday.state as Number) + ((SB_PVpower.state as Number) / 120000.0))
+end
+
+rule "Set max PV energy per year"
+when
+	Item SB_PVenergyToday changed
+then
+	if (!(SB_PVenergyPerYear.state instanceof Number)) {
+		SB_PVenergyPerYear.postUpdate(SB_PVenergyToday.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_PVenergyToday.state as Number) > (SB_PVenergyPerYear.state as Number)) {
+		SB_PVenergyPerYear.postUpdate(SB_PVenergyToday.state)
+	}
+end
+
+rule "Set max PV energy ever"
+when
+	Item SB_PVenergyPerYear changed
+then
+	if (!(SB_PVenergyEverMax.state instanceof Number)) {
+		SB_PVenergyEverMax.postUpdate(SB_PVenergyPerYear.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_PVenergyPerYear.state as Number) > (SB_PVenergyEverMax.state as Number)) {
+		SB_PVenergyEverMax.postUpdate(SB_PVenergyPerYear.state)
+	}
+end
+
+
+
+rule "Set max PowerConsumption per day"
+when
+	Item SB_PowerConsumption received update
+then
+	if (!(SB_ConsumptionToday.state instanceof Number)) {
+		SB_ConsumptionToday.postUpdate((SB_PowerConsumption.maximumSince(now.withHour(0)).state as Number) / 1000.0)
+	}
+	// alle 30s kommt ein neuer Wert --> 2 * 60 = 120
+	// außerdem W in kW umrechnen --> / 1000
+	//logInfo("INFO","Consumption per day: " + SB_PowerConsumption.state.toString + " >? " + SB_ConsumptionToday.state.toString)
+	SB_ConsumptionToday.postUpdate((SB_ConsumptionToday.state as Number) + ((SB_PowerConsumption.state as Number) / 120000.0))
+end
+
+rule "Set max Consumption per year"
+when
+	Item SB_ConsumptionToday changed
+then
+	if (!(SB_ConsumptionPerYear.state instanceof Number)) {
+		SB_ConsumptionPerYear.postUpdate(SB_ConsumptionToday.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_ConsumptionToday.state as Number) > (SB_ConsumptionPerYear.state as Number)) {
+		SB_ConsumptionPerYear.postUpdate(SB_ConsumptionToday.state)
+	}
+end
+
+rule "Set max Consumption ever"
+when
+	Item SB_ConsumptionPerYear changed
+then
+	if (!(SB_ConsumptionEverMax.state instanceof Number)) {
+		SB_ConsumptionEverMax.postUpdate(SB_ConsumptionPerYear.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_ConsumptionPerYear.state as Number) > (SB_ConsumptionEverMax.state as Number)) {
+		SB_ConsumptionEverMax.postUpdate(SB_ConsumptionPerYear.state)
+	}
+end
+
+
+
+rule "Set max PVpowerPeak per day"
+when
+	Item SB_PVpower received update
+then
+	var Number Power_kW = (SB_PVpower.state as Number) / 1000.0
+
+	if (!(SB_PVpowerToday.state instanceof Number)) {
+		SB_PVpowerToday.postUpdate(Power_kW)
+	}
+	if (Power_kW > (SB_PVpowerToday.state as Number)) {
+		SB_PVpowerToday.postUpdate(Power_kW)
+	}
+end
+
+rule "Set max PV PowerPeak per year"
+when
+	Item SB_PVpowerToday changed
+then
+	if (!(SB_PVpowerPerYear.state instanceof Number)) {
+		SB_PVpowerPerYear.postUpdate(SB_PVpowerToday.state)
+	}
+	if ((SB_PVpowerToday.state as Number) > (SB_PVpowerPerYear.state as Number)) {
+		SB_PVpowerPerYear.postUpdate(SB_PVpowerToday.state)
+	}
+end
+
+rule "Set max PV PowerPeak ever"
+when
+	Item SB_PVpowerPerYear changed
+then
+	if (!(SB_PVpowerEverMax.state instanceof Number)) {
+		SB_PVpowerEverMax.postUpdate(SB_PVpowerPerYear.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_PVpowerPerYear.state as Number) > (SB_PVpowerEverMax.state as Number)) {
+		SB_PVpowerEverMax.postUpdate(SB_PVpowerPerYear.state)
+	}
+end
+
+
+
+rule "Set max ConsumptionPeak per day"
+when
+	Item SB_PowerConsumption received update
+then
+	var Number PowerConsumption_kW = (SB_PowerConsumption.state as Number) / 1000.0
+	
+	if (!(SB_ConsumptionPeakToday.state instanceof Number)) {
+		SB_ConsumptionPeakToday.postUpdate(PowerConsumption_kW)
+	}
+	//logInfo("INFO","ConsumptionPeak per day: " + PowerConsumption_kW.toString + " >? " + SB_ConsumptionPeakToday.state.toString)
+	if (PowerConsumption_kW > (SB_ConsumptionPeakToday.state as Number)) {
+		SB_ConsumptionPeakToday.postUpdate(PowerConsumption_kW)
+	}
+end
+
+rule "Set max ConsumptionPeak per year"
+when
+	Item SB_ConsumptionPeakToday changed
+then
+	if (!(SB_ConsumptionPeakPerYear.state instanceof Number)) {
+		SB_ConsumptionPeakPerYear.postUpdate(SB_ConsumptionPeakToday.state)
+	}
+	if ((SB_ConsumptionPeakToday.state as Number) > (SB_ConsumptionPeakPerYear.state as Number)) {
+		SB_ConsumptionPeakPerYear.postUpdate(SB_ConsumptionPeakToday.state)
+	}
+end
+
+rule "Set max ConsumptionPeak ever"
+when
+	Item SB_ConsumptionPeakPerYear changed
+then
+	if (!(SB_ConsumptionPeakEverMax.state instanceof Number)) {
+		SB_ConsumptionPeakEverMax.postUpdate(SB_ConsumptionPeakPerYear.maximumSince(now.withDayOfYear(0)).state)
+	}
+	if ((SB_ConsumptionPeakPerYear.state as Number) > (SB_ConsumptionPeakEverMax.state as Number)) {
+		SB_ConsumptionPeakEverMax.postUpdate(SB_ConsumptionPeakPerYear.state)
+	}
+end
+

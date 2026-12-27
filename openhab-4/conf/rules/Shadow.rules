@@ -1,0 +1,95 @@
+
+var boolean temphigh = false
+
+rule "If SunProtection is ON"
+when
+	Time cron "0 0/15 * * * ?"
+then
+	if (SunProtection.state == ON) {
+			Window_DG_Galerie.sendCommand(100.0) 
+	}
+end
+
+
+rule "If SunProtection is switched to ON"
+when
+	Item SunProtection changed to ON
+then
+	// first close the window
+	Window_DG_Galerie.sendCommand(0.0)
+	// then wait until closed
+	createTimer(now.plusSeconds(30.intValue)) [|
+		// if closed then close the shutter
+		Rollladen_DG_Galerie.sendCommand(100.0)
+		// and finally open the window
+		Window_DG_Galerie.sendCommand(100.0)
+	] 
+end
+
+
+rule "If SunProtection is ON and sun elevation is high"
+when
+	Item Elevation changed or
+	Item Azimuth changed
+then
+	if ((SunProtection.state == ON) && (Sunset_Event.state == OFF) && ((Elevation.state >= 30.0) || (Azimuth.state >= 180.0))) {
+		callScript("SunprotectionRoofWindow") 
+	}
+end
+
+
+rule "If SunProtection is ON and sunset"
+// then open the shutter
+when
+	Item Sunset_Event changed to ON
+then
+	if (SunProtection.state == ON) {
+		Rollladen_DG_Galerie.sendCommand(0.0)
+	}
+end
+
+
+rule "rollershutterdown-if-hot-and-between-9h30-and-17h30"
+when
+	Item Heating_EG_WZ_GetTemp received update or
+	Item Heating_EG_EZ_O_GetTemp received update or
+	Item Heating_EG_EZ_S_GetTemp received update
+then
+	if ((Heating_EG_WZ_GetTemp.state <= 23.0) && (Heating_EG_EZ_O_GetTemp.state <= 23.0) && (Heating_EG_EZ_S_GetTemp.state <= 23.0)) { 
+		temphigh = false
+	} else {
+		if ((SunProtection == ON) && (temphigh == false)) {
+			// create time - today 9.30pm
+			var ZonedDateTime heiss_von = now.withHour(9).withMinute(30).withSecond(0)
+			// create time - for a timecheck - 17.30 today.
+			var ZonedDateTime heiss_bis = now.withHour(17).withMinute(30).withSecond(0)
+			// check if already marked as hightemperature and in the time between 
+			if((now.isAfter(heiss_von)) && now.isBefore(heiss_bis) && (temphigh == false)) {
+				// Shutdown all
+				Rollladen_EG_SZ_F.sendCommand(80)
+				Rollladen_EG_EZ_S.sendCommand(80)
+				Rollladen_EG_EZ_T.sendCommand(80)
+				Rollladen_EG_WZ_T.sendCommand(80)
+				Rollladen_EG_WZ_S.sendCommand(80)
+				Rollladen_EG_WZ_W.sendCommand(80)
+				Rollladen_EG_Buero.sendCommand(80)
+				//Rollladen_EG_EZ_Markise.sendCommand(50)
+				//Rollladen_EG_WZ_Markise.sendCommand(50)
+				// open all at 17h30
+				createTimer(heiss_bis) [|
+					Rollladen_EG_SZ_F.sendCommand(0)
+					Rollladen_EG_EZ_S.sendCommand(0)
+					Rollladen_EG_EZ_T.sendCommand(0)
+					Rollladen_EG_WZ_T.sendCommand(0)
+					Rollladen_EG_WZ_S.sendCommand(0)
+					Rollladen_EG_WZ_W.sendCommand(0)
+					//Rollladen_EG_EZ_Markise.sendCommand(0)
+					//Rollladen_EG_WZ_Markise.sendCommand(0)
+					Rollladen_EG_Buero.sendCommand(0)
+				] 
+				// set global variable 
+				temphigh = true
+			}
+		}
+	}
+end

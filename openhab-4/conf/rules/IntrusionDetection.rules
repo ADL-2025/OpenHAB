@@ -1,0 +1,88 @@
+val mailActions = getActions("mail","mail:smtp:vodafoneSmtp")
+
+rule "send email on change of Intrusion Detection"
+when
+	Item IntrusionDetection changed
+then
+	mailActions.sendMail("axel.kaske@nexgo.de", "Einbruchdetektion", IntrusionDetection.state.toString)
+end
+
+
+rule "Intrusion Detection"
+when
+	Item Door_EG_Haustuer changed to OPEN or
+	Item Window_EG_Buero_L changed to OPEN or
+	Item Window_EG_Buero_R changed to OPEN or
+	Item Window_EG_WC changed to OPEN or
+	Item Window_EG_Bad changed to OPEN or
+	Item Window_EG_SZ_L changed to OPEN or
+	Item Window_EG_SZ_R changed to OPEN or
+	Item Door_EG_SZ changed to OPEN or
+	Item Window_EG_Kueche changed to OPEN or
+	Item Window_EG_EZ changed to OPEN or
+	Item Door_EG_EZ changed to OPEN or
+	Item Door_EG_WZ changed to OPEN or
+	Item Window_UG_L changed to OPEN or
+	Item Window_UG_R changed to OPEN or
+	Item Door_UG_Hobbyraum changed to OPEN or
+	Item Door_UG_Keller changed to OPEN
+then
+	if (IntrusionDetection.state == ON) {
+		var String message = "Einbruch"
+		
+		if (Door_EG_Haustuer.state == OPEN) { message = message + " Haustür" }
+		if (Window_EG_Buero_L.state == OPEN) { message = message + " Büro-Fenster links" }
+		if (Window_EG_Buero_R.state == OPEN) { message = message + " Büro-Fenster rechts" }
+		if (Window_EG_WC.state == OPEN) { message = message + " Gäste WC Fenster" }
+		if (Window_EG_Bad.state == OPEN) { message = message + " Bad Fenster" }
+		if (Window_EG_SZ_L.state == OPEN) { message = message + " Schlafzimmerfenster links" }
+		if (Window_EG_SZ_R.state == OPEN) { message = message + " Schlafzimmerfenster rechts" }
+		if (Door_EG_SZ.state == OPEN) { message = message + " Schlafzimmertür" }
+		if (Window_EG_Kueche.state == OPEN) { message = message + " Küchenfenster" }
+		if (Window_EG_EZ.state == OPEN) { message = message + " Esszimmerfenster" }
+		if (Door_EG_EZ.state == OPEN) { message = message + " Esszimmertür" }
+		if (Door_EG_WZ.state == OPEN) { message = message + " Wohnzimmer-Schiebetür" }
+		if (Window_UG_L.state == OPEN) { message = message + " Kellertreppenfenster links" }
+		if (Window_UG_R.state == OPEN) { message = message + " Kellertreppenfenster rechts" }
+		if (Door_UG_Hobbyraum.state == OPEN) { message = message + " Hobbyraumtür" }
+		if (Door_UG_Keller.state == OPEN) { message = message + " Kellertür" }
+
+		logInfo("Intrusion Detection", message)
+
+		mailActions.sendMail("axel.kaske@nexgo.de", "!!! Einbruch !!!", message)
+	}
+end
+
+rule "Intrusion Detection ON"
+when
+	Item IntrusionDetection changed to ON 
+then
+	var Boolean flag = false
+	var String message = "Folgende Fenster/Türen sind offen"
+		
+	if (Door_EG_Haustuer.state == OPEN) { message = message + "\n Haustür"; flag = true }
+	if (Window_EG_Buero_L.state == OPEN) { message = message + "\n Büro-Fenster links"; flag = true }
+	if (Window_EG_Buero_R.state == OPEN) { message = message + "\n Büro-Fenster rechts"; flag = true }
+	if (Window_EG_WC.state == OPEN) { message = message + "\n Gäste WC Fenster"; flag = true }
+	if (Window_EG_Bad.state == OPEN) { message = message + "\n Bad Fenster"; flag = true }
+	if (Window_EG_SZ_L.state == OPEN) { message = message + "\n Schlafzimmerfenster links"; flag = true }
+	if (Window_EG_SZ_R.state == OPEN) { message = message + "\n Schlafzimmerfenster rechts"; flag = true }
+	if (Door_EG_SZ.state == OPEN) { message = message + "\n Schlafzimmertür"; flag = true }
+	if (Window_EG_Kueche.state == OPEN) { message = message + "\n Küchenfenster"; flag = true }
+	if (Window_EG_EZ.state == OPEN) { message = message + "\n Esszimmerfenster"; flag = true }
+	if (Door_EG_EZ.state == OPEN) { message = message + "\n Esszimmertür"; flag = true }
+	if (Door_EG_WZ.state == OPEN) { message = message + "\n Wohnzimmer-Schiebetür"; flag = true }
+	if (Window_UG_L.state == OPEN) { message = message + "\n Kellertreppenfenster links"; flag = true }
+	if (Window_UG_R.state == OPEN) { message = message + "\n Kellertreppenfenster rechts"; flag = true }
+	if (Door_UG_Hobbyraum.state == OPEN) { message = message + "\n Hobbyraumtür"; flag = true }
+	if (Door_UG_Keller.state == OPEN) { message = message + "\n Kellertür"; flag = true }
+
+
+	if (flag == true) {
+		logInfo("Intrusion Detection ON", message)
+		mailActions.sendMail("axel.kaske@nexgo.de", "!!! öffene Fenster/Türen !!!", message)
+	} else {
+		logInfo("Intrusion Detection ON", "keine offenen Fenster/Türen")
+	}
+end
+

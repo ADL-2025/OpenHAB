@@ -1,0 +1,124 @@
+var Timer timerBad = null
+var Timer timerGalerie = null
+var Timer timerKueche = null
+var Timer GoodNight = null
+var Timer timerShutter = null
+
+rule "Bewohnt Simulation ON/OFF"
+when
+	Item LifeSimulation changed 
+then
+	if(LifeSimulation.state == ON) {
+		callScript("HeatingAUTO");
+	} else {
+		callScript("HeatingReduced")
+	}
+end
+
+rule "Bewohnt Simulation morgens aufstehen (Woche)"
+when
+	Time cron "0 0 6 ? * MON-FRI"
+then
+	if(LifeSimulation.state == ON) {
+       	var ZonedDateTime startTime = now().plusMinutes((1.0 + (Math::random * 2.0)).intValue)
+       	var ZonedDateTime endTime = startTime.plusMinutes((5.0 + (Math::random * 5.0)).intValue)
+       	createTimer(startTime) [| Light_EG_Bad_Wand.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_EG_Bad_Wand.sendCommand(OFF) ]
+
+       	startTime = now().plusMinutes((1.0 + (Math::random * 10.0)).intValue)
+       	endTime = startTime.plusMinutes((5.0 + (Math::random * 15.0)).intValue)
+       	createTimer(startTime) [| Light_DG_Galerie_Decke.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_DG_Galerie_Decke.sendCommand(OFF) ]
+
+       	startTime = now().plusMinutes((2.0 + (Math::random * 5.0)).intValue)
+       	endTime = startTime.plusMinutes((5.0 + (Math::random * 45.0)).intValue)
+       	createTimer(startTime) [| Light_EG_KuecheTheke.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_EG_KuecheTheke.sendCommand(OFF) ]
+	}
+end
+
+
+rule "Bewohnt Simulation morgens aufstehen (Wochenende)"
+when
+	Time cron "0 30 8 ? * SAT-SUN"
+then
+	if(LifeSimulation.state == ON) {
+       	var ZonedDateTime startTime = now().plusMinutes((1.0 + (Math::random * 5.0)).intValue)
+       	var ZonedDateTime endTime = startTime.plusMinutes((5.0 + (Math::random * 10.0)).intValue)
+       	createTimer(startTime) [| Light_EG_Bad_Wand.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_EG_Bad_Wand.sendCommand(OFF) ]
+
+       	startTime = now().plusMinutes((5.0 + (Math::random * 10.0)).intValue)
+       	endTime = startTime.plusMinutes((5.0 + (Math::random * 15.0)).intValue)
+       	createTimer(startTime) [| Light_DG_Galerie_Decke.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_DG_Galerie_Decke.sendCommand(OFF) ]
+
+       	startTime = now().plusMinutes((5.0 + (Math::random * 10.0)).intValue)
+       	endTime = startTime.plusMinutes((5.0 + (Math::random * 45.0)).intValue)
+       	createTimer(startTime) [| Light_EG_KuecheTheke.sendCommand(ON) ]
+       	createTimer(endTime) [| Light_EG_KuecheTheke.sendCommand(OFF) ]
+	}
+end
+
+
+rule "Bewohnt Simulation Gute-Nacht (Einschalten zwischen ab 18h00)"
+when
+	Time cron "0 0 18 * * ?"
+then
+	if(LifeSimulation.state == ON) {
+       	var ZonedDateTime startTime = now().plusMinutes((60.0 + (Math::random * 5.0)).intValue)
+       	createTimer(startTime) [| Light_EG_Bad_Wand.sendCommand(ON) ]
+
+       	startTime = now().plusMinutes((5.0 + (Math::random * 10.0)).intValue)
+       	createTimer(startTime) [| Light_DG_Galerie_Decke.sendCommand(ON) ]
+
+       	startTime = now().plusMinutes((5.0 + (Math::random * 10.0)).intValue)
+       	createTimer(startTime) [| Light_EG_KuecheTheke.sendCommand(ON) ]
+	}
+end
+
+
+rule "Bewohnt Simulation Gute-Nacht (Ausschalten zwischen 22h01 und 22h31)"
+when
+	Time cron "0 0 22 * * ?"
+then
+	if(LifeSimulation.state == ON) {
+		if(GoodNight === null) {
+			GoodNight = createTimer(now().plusMinutes((1.0 + (Math::random * 30.0)).intValue)) [|
+				gLights.sendCommand(OFF)
+				gSockets.sendCommand(OFF)
+			]
+		}
+	}
+end
+
+
+rule "Bewohnt Simulation morgens Rollläden (Woche)"
+when
+	Time cron "0 0 6 ? * MON-FRI"
+then
+	if(LifeSimulation.state == ON) {
+		createTimer(now().plusMinutes((10.0 + (Math::random * 20.0)).intValue), [ | callScript("ShutterOpen.script")])
+	}
+end
+
+
+rule "Bewohnt Simulation morgens Rollläden (Wochenende)"
+when
+	Time cron "0 30 8 ? * SAT-SUN"
+then
+	if(LifeSimulation.state == ON) {
+		createTimer(now().plusMinutes((10.0 + (Math::random * 20.0)).intValue), [ | callScript("ShutterOpen.script")])
+	}
+end
+
+
+rule "Bewohnt Simulation abends"
+when
+	Time cron "0 0 22 * * ?" or
+	Item Sunset_Event received command ON
+then
+	if(LifeSimulation.state == ON) {
+		createTimer(now().plusMinutes((1.0 + (Math::random * 10.0)).intValue), [ | callScript("ShutterClose.script")])
+	}
+end

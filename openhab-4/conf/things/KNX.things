@@ -1,0 +1,136 @@
+Bridge knx:ip:bridge [ 
+    type="TUNNEL", 
+    ipAddress="192.168.2.42", 
+    portNumber=3671, 
+    readingPause=50, 
+    responseTimeout=10, 
+    readRetriesLimit=3, 
+    autoReconnectPeriod=60,
+    localSourceAddr="0.0.0"
+] {
+    Thing device knx_device [
+    	//address="0.0.0",
+        //fetch=true,
+        //pingInterval=300,
+        //readInterval=3600
+    ]  {
+		// Lampen
+		Type switch        :  Light_DG_Alles				"DG Alle Lampen"	[ ga = "0/0/6+0/0/1+0/0/3" ] 
+		Type switch        :  Light_DG_Bad_Decke 			"DG Bad Decke"		[ ga = "<1/7/2+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_Bad_Wand 			"DG Bad Wand" 		[ ga = "<1/7/0+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_NOzimmer_Decke	 	"DG Nils Decke" 	[ ga = "<1/6/0+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_Gaestezimmer_Decke	"DG Gäste Decke" 	[ ga = "<1/6/2+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_SOzimmer_Decke	 	"DG Lucie Decke" 	[ ga = "<1/6/4+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_SWzimmer_Decke	 	"DG Amélie Decke" 	[ ga = "<1/6/6+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_Galerie_Decke 		"DG Galerie Decke"	[ ga = "<1/7/4+0/0/1+0/0/3+0/0/6" ]
+		Type switch        :  Light_DG_Galerie_Wand 		"DG Galerie Wand" 	[ ga = "<1/7/6+0/0/1+0/0/3+0/0/6" ]
+
+		Type switch        :  Light_DG_Treppe	 			"Treppe ins Dach" 	[ ga = "<1/5/0+0/0/1+0/0/3+0/0/6" ]
+
+		Type switch        :  Light_EG_Alles				"Alle Lampen"		[ ga = "0/0/5+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_Buero_Decke1			"EG Büro Decke" 	[ ga = "<1/1/0+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_Buero_Decke2			"EG Büro Decke" 	[ ga = "<1/1/1+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_WC_Wand	 			"EG WC Wand" 		[ ga = "<1/2/1+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_Bad_Decke			"EG Bad Decke" 		[ ga = "<1/2/2+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_Bad_Wand				"EG Bad Wand" 		[ ga = "<1/2/3+0/0/1+0/0/3" ]
+		Type switch        :  Light_EG_SZ_Decke				"EG SZ Decke" 		[ ga = "<1/0/0+0/0/1+0/0/2+0/0/3" ]
+		Type switch        :  Light_EG_SZ_Wand				"EG SZ Wand" 		[ ga = "<1/0/1+0/0/1+0/0/2+0/0/3" ]
+		Type switch        :  Light_EG_SZ_Schrank			"EG SZ Schrank" 	[ ga = "<1/0/2+0/0/1+0/0/2+0/0/3" ]
+		Type switch        :  Light_EG_KuecheTheke		 	"EG Küche Theke" 	[ ga = "<1/3/1+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Light_EG_KuecheDecke		 	"EG Küche Decke" 	[ ga = "<1/3/2+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Light_EG_EZ_Tisch 			"EG EZ Tisch" 		[ ga = "<1/3/3+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Light_EG_WZ_Decke1			"EG WZ Decke" 		[ ga = "<1/3/4+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Light_EG_WZ_Decke2			"EG WZ Decke" 		[ ga = "<1/3/7+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Light_EG_Flur		 			"EG Flur Decke" 	[ ga = "<1/2/0+5/3/0+0/0/1+0/0/3" ]
+
+		Type switch        :  Light_UG_Treppe	 			"Treppe in den Keller" 	[ ga = "<1/5/1+0/0/1+0/0/3" ]
+
+		Type switch        :  Light_Aussen_Hof 				"Garage" 	[ ga = "<1/4/4+1/4/1+1/4/5+0/0/3" ]
+		Type switch        :  Light_Aussen_Terrasse			"Terrasse" 	[ ga = "<1/4/1+1/4/4+1/4/5+0/0/3" ]
+		Type switch        :  Light_Aussen_Haustuer			"Haustür"	[ ga = "<1/4/0+1/4/4+1/4/1+0/0/3" ]
+		Type switch        :  Light_Aussen_Balkon			"Balkon"	[ ga = "<1/4/7+0/0/3" ]
+		Type switch        :  Light_Aussen_Nord				"Nord"		[ ga = "<1/4/6+1/4/5+1/4/0+0/0/3" ]
+
+		Type contact       :  Light_Aussen_TerrasseReturn	"Terrasse Return" 	[ ga = "1/4/9" ]
+		Type contact       :  Light_Aussen_HofReturn		"Garage Return" 	[ ga = "1/4/10" ]
+		Type contact       :  Light_Aussen_EingangReturn	"Haustür Return" 	[ ga = "1/4/11" ]
+		Type contact       :  Light_Aussen_NordReturn		"Balkon Return" 	[ ga = "1/4/12" ]
+
+		// Helligkeitssensoren
+		Type contact       :  Luminosity_Aussen_Hof			"Garage Helligkeitssensor" 	[ ga = "<7/0/0" ]
+		Type contact       :  Luminosity_Aussen_Terrasse	"Terrasse Helligkeitssensor"	[ ga = "<7/0/1" ]
+		Type contact       :  Luminosity_Aussen_Haustuer	"Haustür Helligkeitssensor" 	[ ga = "<7/0/2" ]
+		Type contact       :  Luminosity_Aussen_Balkon		"Balkon Helligkeitssensor" 	[ ga = "<7/0/3" ]
+
+		Type switch        :  DarkBright					"Dunkel/Hell"				[ ga = "7/1/0" ]
+
+		// Steckdosen
+		Type switch        :  Plug_EG_WZ1 				"WZ Steckdosen Nord"	[ ga = "<1/3/9+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Plug_EG_WZ2 				"WZ Steckdosen Süd" 	[ ga = "<1/3/5+0/0/1+0/0/5+0/0/3" ]
+		Type switch        :  Plug_EG_Kueche	 		"Dunstabzughaube" 		[ ga = "<1/3/8" ]
+		//Type switch        :  Plug_EG_Buero	 		"Büro Steckdosen" 		[ ga = "<1/1/2" ]
+
+		Type switch        :  Plug_DG_Galerie 			"Galerie Steckdosen" 	[ ga = "<6/1/6" ]
+		Type switch        :  Plug_DG_NOzimmer		 	"Nils Steckdosen" 		[ ga = "<6/0/0" ]
+		Type switch        :  Plug_DG_Gaestezimmer		"Gäste Steckdosen" 		[ ga = "<6/0/2" ]
+		Type switch        :  Plug_DG_SOzimmer	 		"Lucie Steckdosen" 		[ ga = "<6/0/4" ]
+		Type switch        :  Plug_DG_SWzimmer	 		"Amélie Steckdosen" 	[ ga = "<6/0/6" ]
+
+		Type switch        :  Plug_Aussen_Terrasse		"Steckdose Terrasse" 	[ ga = "<1/4/3+0/0/1" ]
+		Type switch        :  Aussen_Terrasse_Aus		"Terrassenlicht aus" 	[ ga = "<0/0/7" ]
+		Type switch        :  Aussen_Terrasse_Ein		"Terrassenlicht ein" 	[ ga = "<0/0/8" ]
+		
+		//Haustüre
+		Type switch        :  EG_HaustuerSchloss		"Haustürschloss öffnen" 	[ ga = "<5/3/2" ]
+
+		// Rollläden
+		Type rollershutter :  Rollladen_WohnEsszimmer "Alle Rollläden"		[ upDown = "0/1/0", stopMove = "0/1/1" ]
+		Type rollershutter :  Rollladen_EG_Buero	"Rollladen Büro"		[ upDown = "2/1/1", stopMove = "2/1/0", position = "<2/1/2" ]
+		Type rollershutter :  Rollladen_EG_WC		"Rollladen WC"			[ upDown = "2/2/1", stopMove = "2/2/0", position = "<2/2/4" ]
+		Type rollershutter :  Rollladen_EG_Bad		"Rollladen Bad"			[ upDown = "2/2/3", stopMove = "2/2/2", position = "<2/2/5" ]
+		Type rollershutter :  Rollladen_EG_SZ_F		"Rollladen SZ Fenster"	[ upDown = "2/0/0", stopMove = "2/0/1", position = "<2/0/4" ]
+		Type rollershutter :  Rollladen_EG_SZ_T		"Rollladen SZ Tür"		[ upDown = "2/0/3", stopMove = "2/0/2", position = "<2/0/5" ]
+		Type rollershutter :  Rollladen_EG_Kueche	"Rollladen Küche"		[ upDown = "2/3/1", stopMove = "2/3/0", position = "<2/3/14" ]
+		Type rollershutter :  Rollladen_EG_EZ_O 	"Rollladen EZ Ost"		[ upDown = "2/3/3", stopMove = "2/3/2", position = "<2/3/15" ]
+		Type rollershutter :  Rollladen_EG_EZ_S		"Rollladen EZ Süd"		[ upDown = "2/3/5", stopMove = "2/3/4", position = "<2/3/16" ]
+		Type rollershutter :  Rollladen_EG_EZ_T 	"Rollladen EZ-Tür"		[ upDown = "2/3/7", stopMove = "2/3/6", position = "<2/3/17" ]
+		Type rollershutter :  Rollladen_EG_EZ_Markise 	"EZ Markise"		[ upDown = "3/1/1", stopMove = "3/1/0", position = "<3/1/2" ]
+		Type rollershutter :  Rollladen_EG_WZ_T 	"Rollladen WZ Tür"		[ upDown = "2/3/9", stopMove = "2/3/8", position = "<2/3/18" ]
+		Type rollershutter :  Rollladen_EG_WZ_S 	"Rollladen WZ Süd"		[ upDown = "2/3/11", stopMove = "2/3/10", position = "<2/3/19" ]
+		Type rollershutter :  Rollladen_EG_WZ_W		"Rollladen WZ West"		[ upDown = "2/3/13", stopMove = "2/3/12", position = "<2/3/20" ]
+		Type rollershutter :  Rollladen_EG_WZ_Markise 	"WZ Markise"		[ upDown = "3/0/1", stopMove = "3/0/0", position = "<3/0/2" ]
+
+		Type rollershutter :  Rollladen_DG_Galerie	"Rollladen Dachfenster"	[ upDown = "<2/4/0" ]
+		Type rollershutter :  Window_DG_GalerieO	"Dachfenster"			[ upDown = "<4/0/0" ]
+
+		// Fensterkontakte
+		Type contact       :  Door_EG_Haustuer		"Haustür"				[ ga = "<5/3/0" ]
+		Type contact       :  Door_EG_HaustuerLocked	"Haustür abgeschlossen"		[ ga = "<5/3/1" ]
+		Type contact       :  Window_EG_Buero_L 	"EG Bürofenster links"	[ ga = "<5/2/9" ]
+		Type contact       :  Window_EG_Buero_R		"EG Bürofenster rechts"	[ ga = "<5/2/10" ]
+		Type contact       :  Window_EG_WC 			"EG WC"					[ ga = "<5/2/0" ]
+		Type contact       :  Window_EG_Bad			"EG Bad"				[ ga = "<5/2/1" ]
+		Type contact       :  Window_EG_SZ_L		"EG SZ Fenster links"	[ ga = "<5/2/2" ]
+		Type contact       :  Window_EG_SZ_R		"EG SZ Fenster rechts"	[ ga = "<5/2/3" ]
+		Type contact       :  Door_EG_SZ			"EG SZ Tür"				[ ga = "<5/2/4" ]
+		Type contact       :  Window_EG_Kueche 		"EG Küche"				[ ga = "<5/2/5" ]
+		Type contact       :  Window_EG_EZ			"EG EZ Fenster"			[ ga = "<5/2/6" ]
+		Type contact       :  Door_EG_EZ			"EG EZ Tür"				[ ga = "<5/2/7" ]
+		Type contact       :  Door_EG_WZ 			"EG WZ Schiebetür"		[ ga = "<5/2/8" ]
+
+		//Type contact       :  Window_DG_Bad 		"DG Bad"				[ ga = "<5/4/0" ]
+		//Type contact       :  Window_DG_NOzimmer 	"DG Zimmer Nils"		[ ga = "<5/4/1" ]
+		Type contact       :  Window_DG_GZ			"DG Gästezimmer"		[ ga = "<5/4/5" ]
+		Type contact       :  Window_DG_SOzimmer 	"DG Zimmer Lucie"		[ ga = "<5/4/2" ]
+		Type contact       :  Window_DG_SWzimmer 	"DG Zimmer Amélie"		[ ga = "<5/4/3" ]
+
+		Type contact       :  Door_UG_Hobbyraum		"Hobbyraumtür"			[ ga = "<5/1/1" ]
+		Type contact       :  Door_UG_Keller		"Kellertür"				[ ga = "<5/1/0" ]
+		Type contact       :  Window_UG_L			"Kellerfenster links"	[ ga = "<5/0/0" ]
+		Type contact       :  Window_UG_R			"Kellerfenster rechts"	[ ga = "<5/0/1" ]
+		
+		// Zisterne
+		Type number		   : Cistern_Level			"Zisterne Niveau"		[ ga = "<9/0/0" ]
+		Type switch		   : Cistern_Error			"Zisterne Error"		[ ga = "<9/0/1" ]
+    }
+}

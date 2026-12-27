@@ -1,0 +1,59 @@
+Group gWeather 	"Wetterdaten"	<sun_clouds>	(gOutdoor) 
+
+Group gWeatherChartTemp			"Temperatur"			<temperature>	(gWeather)
+Group gWeatherChartTempSmall	"Temperatur Min/Max"	<temperature>	(gWeather)
+Group gWeatherChartTempYear		"Jahrestemperatur Min/Max"	<temperature>	(gWeather)
+Group gWeatherChartTempEver		"Absolute Jahreshöchsttemperatur Min/Max"	<temperature>	(gWeather)
+Number WeatherChartPeriod		"Zeitraum"				<time>
+
+// Wetterstation
+Group gWeatherStation			"Wetterstation"						<weatherstation>		(gWeather)
+Switch WeatherBatteryState		"Wetterstation Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gWeatherStation, gWeather, gBatteryState)	{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:0#LOWBAT"}
+// Reihenfolge so belassen, damit die Farben in der Graphik passen
+Number WeatherTempMaxDay 		"Maximum heute [%.1f °C]"			<temperature_hot>		(gWeather, gWeatherChartTemp, gWeatherChartTempSmall)
+Number WeatherTempMaxYear		"Jahreshöchsttemperatur [%.1f °C]"	<temperature_hot>		(gWeather, gWeatherChartTempYear)
+Number WeatherTempMaxEver		"Absolute Höchsttemperatur [%.1f °C]"	<temperature_hot>	(gWeather, gWeatherChartTempEver)
+Number WeatherTemperature		"Temperatur [%.1f °C]"				<temperature>			(gHomematic, gWeatherStation, gWeather, gWeatherChartTemp)	{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#TEMPERATURE"}
+Number WeatherTempMinDay		"Minimum heute [%.1f °C]"			<temperature_cold>		(gWeather, gWeatherChartTemp, gWeatherChartTempSmall)
+Number WeatherTempMinYear		"Jahrestiefsttemperatur [%.1f °C]"	<temperature_cold>		(gWeather, gWeatherChartTempYear)
+Number WeatherTempMinEver		"Absolute Tiefsttemperatur [%.1f °C]"	<temperature_cold>	(gWeather, gWeatherChartTempEver)
+String WeatherTempMinMaxDay		"Tages Min/Max Temperatur [%s]"		<temperature_cold>		(gWeather)
+String WeatherTempMinMaxYear	"Jahres Min/Max Temperatur [%s]"	<temperature_cold>		(gWeather)
+String WeatherTempMinMaxEver	"Absolute Min/Max Temperatur [%s]"	<temperature_cold>		(gWeather)
+Number WeatherHumidity			"Luftfeuchtigkeit [%.1f %%]"		<humidity>				(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#HUMIDITY"}
+Number WeatherRainCounter		"Regenmenge [%.1f mm]"				<rain>					(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#RAIN_COUNTER"}
+Number WeatherRainPerYear		"Regenmenge im Jahr [%.1f mm]"		<rain>					(gHomematic, gWeatherStation, gWeather)
+Number WeatherRainPerHour		"Regenmenge pro Stunde [%.1f mm/h]"	<rain>					(gWeather)
+Switch WeatherRaining			"Regen [MAP(rain.map):%s]"			<rain>					(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#RAINING"}
+Number WeatherWindSpeed			"Windgeschwindigkeit [%.0f km/h]"	<wind>					(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#WIND_SPEED"}
+Number WeatherWindDirection		"Windrichtung [%d °]"				<winddirection>			(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#WIND_DIRECTION"}
+Number WeatherWindDirectionRange	"Windrichtung Schwankungsbandbreite [%d °]"	<winddirection>	(gHomematic, gWeatherStation, gWeather)	{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#WIND_DIRECTION_RANGE"}
+Number WeatherBrightness		"Helligkeit [%d]"					<sun_clouds>			(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#BRIGHTNESS"}
+Number WeatherSunshineDuration	"Sonnenscheindauer [%d]"			<sun_clouds>			(gHomematic, gWeatherStation, gWeather)		{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:1#SUNSHINEDURATION"}
+Number WeatherSunshineDurationToday	"Sonnenscheindauer [%d min]"	<sun_clouds>		(gWeather)
+Number WeatherLux				"Helligkeit [%.0f Lux]"				<sun_clouds>			(gWeather)
+Number WeatherSignal			"Wetterstation Signalstärke [MAP(hmSignal.map):%d]"	<network>			(gHomematic, gWeatherStation, gWeather, gSignal)	{channel = "homematic:HM-WDS100-C6-O-2:MEQ0461274:NEQ1648780:0#SIGNAL_STRENGTH"}
+
+// openWeatherMap data
+Group gOpenWeatherMap			"OpenWeatherMap"					<owmweather>	(gWeather)
+String WeatherCondition			"Wetterbedingungen [%s]"			<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:current#condition" }
+String WeatherConditionID		"WetterCondition ID [%d]"   		<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:current#condition-id" }
+Image WeatherIcon				"Wetter Icon heute [%s]"   								(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:current#icon" }
+Number:Pressure WeatherPressure "Luftdruck [%.0f %unit%]"			<pressure>			(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:current#pressure" }
+Number WeatherClouds 			"Bewölkung [%.0f %%]"				<sun_clouds>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:current#cloudiness" }
+Number:Temperature WeatherTempMin 	"Min Temp heute [%.1f %unit%]"	<temperature_cold>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#min-temperature" }
+Number:Temperature WeatherTempMax	"Max Temp heute [%.1f %unit%]"	<temperature_hot>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#max-temperature" }
+String WeatherConditionToday		"Wetterprognose heute [%s]"		<owmweather> 		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#condition" }
+String WeatherConditionIDToday		"Wetterprognose ID heute [%s]"	<owmweather> 		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#condition-id" }
+String WeatherConditionForscast	"Wetterprognose morgen [%s]"		<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition" }
+String WeatherConditionIDForscast	"Wetterprognose ID morgen [%s]"	<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition-id" }
+Image WeatherIconForscast		"Wetter Icon morgen [%s]"								(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#icon" }
+Number:Temperature WeatherTempMinForscast 	"Min Temp morgen [%.1f %unit%]"	<temperature_cold>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#min-temperature" }
+Number:Temperature WeatherTempMaxForscast	"Max Temp morgen [%.1f %unit%]"	<temperature_hot>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#max-temperature" }
+
+DateTime WeatherTempMinDateYear "Jahres Min Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	
+DateTime WeatherTempMaxDateYear "Jahres Max Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	
+DateTime WeatherTempMinDateEver "Absolute Min Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	
+DateTime WeatherTempMaxDateEver "Absolute Max Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	
+
+DateTime WeatherLastUpdate		"letztes Update [%1$ta %1$tR]"		<time>				(gWeather)

@@ -1,0 +1,216 @@
+import java.lang.Math 
+
+rule "Compute sunshine duration per day"
+when
+	Time cron "0 * * * * ?"
+then
+//	if((WeatherBrightness.state as DecimalType) > 100) {
+	if(DarkBright.state == ON) {
+		WeatherSunshineDurationToday.postUpdate((WeatherSunshineDurationToday.state as DecimalType) + 1)
+	}
+end	
+
+
+rule "Reset sunshine duration per day at midnight"
+when
+	Time cron "0 0 0 * * ?"
+then
+	WeatherSunshineDurationToday.postUpdate(0)
+end	
+
+
+rule "Compute rain per hour"
+when
+	Time cron "0 0/5 * * * ?" or
+	System started
+then
+	var Number rainDiff = WeatherRainCounter.deltaSince(now.minusHours(1)) as Number
+	if (rainDiff >= 0.0) {
+		WeatherRainPerHour.postUpdate(rainDiff)
+		logInfo("INFO","Rain Per Hour: " + WeatherRainCounter.persistedState(now.minusHours(1)).state.format("%.1f mm") + " --> " + WeatherRainCounter.state.format("%.1f mm") + " --> " + WeatherRainPerHour.state.format("%.1f mm/h"))
+	} else {
+		logInfo("WARN","Rain Per Hour negativ: " + rainDiff.toString)
+	}
+end
+
+
+rule "Compute Lux on Brightness changed"
+when
+	Item WeatherBrightness changed
+then
+	var x = ((WeatherBrightness.state as DecimalType) / 52.0)
+	var lux = Math::pow(10.0, x.doubleValue)
+	WeatherLux.postUpdate(lux)
+end
+
+rule "Update sun rise and sun set time"
+when
+	Item Sunrise_Time changed or
+	Item Sunset_Time changed or
+	System started
+then
+	var String tempStr = ""
+	if ((Sunrise_Time != NULL) && (Sunrise_Time.state != NULL)) {
+		tempStr = tempStr + Sunrise_Time.state.format("%tR")
+	}
+	if ((Sunset_Time != NULL) && (Sunset_Time.state != NULL)) {
+		tempStr = tempStr + "  ͡  " + Sunset_Time.state.format("%tR")
+	}
+	Sunrise_set_Time.postUpdate(tempStr)
+end
+
+
+rule "Reset daily max and min temperature"
+when
+	Time cron "0 0 0 * * ?"
+then
+	logInfo("INFO","Reset daily max and min temperature - WeatherTemperature: " + WeatherTemperature.state.toString)
+	WeatherTempMaxDay.postUpdate(WeatherTemperature.state)
+	WeatherTempMinDay.postUpdate(WeatherTemperature.state)
+	logInfo("INFO","Reset daily max and min temperature - WeatherTemperature Min: " + WeatherTempMinDay.state.toString)
+	logInfo("INFO","Reset daily max and min temperature - WeatherTemperature Max: " + WeatherTempMaxDay.state.toString)
+end
+
+
+rule "Set daily max and min temperature at change"
+when
+	Item WeatherTemperature changed
+then
+	if (WeatherTemperature.state instanceof Number) {
+		if ((WeatherTemperature.state as Number) < (WeatherTempMinDay.state as Number)) {
+			WeatherTempMinDay.postUpdate(WeatherTemperature.state)
+		}
+		if ((WeatherTemperature.state as Number) > (WeatherTempMaxDay.state as Number)) {
+			WeatherTempMaxDay.postUpdate(WeatherTemperature.state)
+		}
+	}
+end
+
+
+rule "Initialize daily max and min temperature at system start"
+when
+	System started
+then
+	if (!(WeatherTempMinDay.state instanceof Number)) {
+		WeatherTempMinDay.postUpdate(WeatherTemperature.minimumSince(now.withHour(0)).state)
+	}
+	if (!(WeatherTempMaxDay.state instanceof Number)) {
+		WeatherTempMaxDay.postUpdate(WeatherTemperature.maximumSince(now.withHour(0)).state)
+	}
+end
+
+
+rule "Reset yearly max and min temperature"
+when
+	Time cron "0 0 0 1 1 ? *"
+then
+	logInfo("INFO","Reset yearly max and min temperature - WeatherTemperature: " + WeatherTemperature.state.toString)
+	WeatherTempMaxYear.postUpdate(WeatherTemperature.state)
+	WeatherTempMinYear.postUpdate(WeatherTemperature.state)
+	logInfo("INFO","Reset yearly max and min temperature - WeatherTemperature Min: " + WeatherTempMinYear.state.toString)
+	logInfo("INFO","Reset yearly max and min temperature - WeatherTemperature Max: " + WeatherTempMaxYear.state.toString)
+end
+
+
+rule "Set yearly max and min temperature at change"
+when
+	Item WeatherTemperature changed
+then
+	if (WeatherTemperature.state instanceof Number) {
+		if ((WeatherTemperature.state as Number) < (WeatherTempMinYear.state as Number)) {
+			WeatherTempMinYear.postUpdate(WeatherTemperature.state)
+			WeatherTempMinDateYear.postUpdate(new DateTimeType());
+		}
+		if ((WeatherTemperature.state as Number) > (WeatherTempMaxYear.state as Number)) {
+			WeatherTempMaxYear.postUpdate(WeatherTemperature.state)
+			WeatherTempMaxDateYear.postUpdate(new DateTimeType());
+		}
+	}
+end
+
+rule "Set ever max and min temperature at change"
+when
+	Item WeatherTempMinYear changed or
+	Item WeatherTempMaxYear changed
+then
+	if ((WeatherTempMinYear.state as Number) < (WeatherTempMinEver.state as Number)) {
+		WeatherTempMinEver.postUpdate(WeatherTempMinYear.state)
+		WeatherTempMinDateEver.postUpdate(new DateTimeType());
+	}
+	if ((WeatherTempMaxYear.state as Number) > (WeatherTempMaxEver.state as Number)) {
+		WeatherTempMaxEver.postUpdate(WeatherTempMaxYear.state)
+		WeatherTempMaxDateEver.postUpdate(new DateTimeType());
+	}
+end
+
+// Create string for daily min/max temperatures
+rule "daily min/max temperatures"
+when
+	Item WeatherTempMinDay changed or
+	Item WeatherTempMaxDay changed or
+	System started
+then
+	WeatherTempMinMaxDay.postUpdate(WeatherTempMinDay.state.format("%.1f") + " °C / " + WeatherTempMaxDay.state.format("%.1f") + " °C")
+end
+
+// Create string for yearly min/max temperatures
+rule "yearly min/max temperatures"
+when
+	Item WeatherTempMinYear changed or
+	Item WeatherTempMaxYear changed or
+	System started
+then
+	WeatherTempMinMaxYear.postUpdate(WeatherTempMinYear.state.format("%.1f") + " °C / " + WeatherTempMaxYear.state.format("%.1f") + " °C")
+end
+	
+// Create string for ever min/max temperatures
+rule "ever min/max temperatures"
+when
+	Item WeatherTempMinEver changed or
+	Item WeatherTempMaxEver changed or
+	System started
+then
+	WeatherTempMinMaxEver.postUpdate(WeatherTempMinEver.state.format("%.1f") + " °C / " + WeatherTempMaxEver.state.format("%.1f") + " °C")
+end
+
+
+rule "Set WeatherRainPerYear at change"
+when
+	Item WeatherRainCounter changed
+then
+	var Number RainDifference = 0.0;
+
+	if(WeatherRainCounter.state instanceof Number) {
+		if(WeatherRainCounter.previousState.state instanceof Number) {
+			RainDifference = (WeatherRainCounter.state as Number) - (WeatherRainCounter.previousState.state as Number)
+			if(RainDifference > 0.0) {
+				if(WeatherRainPerYear.state instanceof Number) {
+					WeatherRainPerYear.postUpdate((WeatherRainPerYear.state as DecimalType) + RainDifference)
+				} else {
+					WeatherRainPerYear.postUpdate(RainDifference)
+				}
+			}
+		} else {
+			WeatherRainPerYear.postUpdate(WeatherRainCounter.maximumSince(now.withDayOfYear(0)).state)
+		}
+	} else {
+		WeatherRainPerYear.postUpdate(WeatherRainCounter.maximumSince(now.withDayOfYear(0)).state)
+	}
+end
+
+rule "Reset yearly WeatherRainPerYear"
+when
+	Time cron "0 0 0 1 1 ? *"
+then
+	logInfo("INFO","Reset yearly WeatherRainPerYear")
+	WeatherRainPerYear.postUpdate(0)
+end
+
+// Creates an item that stores the last update time of this item
+rule "Records last weather update time"
+when
+  Item WeatherTemperature received update or
+  System started
+then
+  WeatherLastUpdate.postUpdate(new DateTimeType())
+end

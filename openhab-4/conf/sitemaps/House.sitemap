@@ -1,0 +1,244 @@
+sitemap House label="Hauptmenu"
+{
+	Frame label="Datum, Wetter" {
+		Text item=DateAndTime
+		Text item=Sunrise_set_Time		visibility=[Sunrise_set_Time!="undefined"]
+		Text item=Moonrise_set_Time		visibility=[Moonrise_set_Time!="undefined"]
+		Text item=WeatherTemperature icon="temperature"	valuecolor=[WeatherLastUpdate=="NULL"="lightgray",WeatherLastUpdate>90="lightgray",>15="red",>10="orange",>5="green",<=5="blue"] {
+			Frame {
+				Text item=WeatherConditionToday  icon="owmweather"
+
+				Text item=WeatherConditionForscast  icon="owmweather"
+
+				Text item=WeatherTemperature	valuecolor=[WeatherTemperature=="NULL"="lightgray",WeatherTemperature>35="red",>25="orange",>15="green",>5="aqua",<=5="blue"] {
+					Frame {
+						Switch item=WeatherChartPeriod label="Temperaturverlauf [°C]"	icon="temperature" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=gWeatherChartTemp 		period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=gWeatherChartTemp 		period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=gWeatherChartTempSmall	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=gWeatherChartTempSmall	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+						Text item=WeatherTempMinMaxDay		icon="temperature"	visibility=[WeatherTempMinMaxDay!="undefined"]
+					}
+				}
+				Text item=WeatherTempMinMaxDay		icon="temperature"	visibility=[WeatherTempMinMaxDay!="undefined"]
+				Text item=WeatherTempMinMaxYear		icon="temperature"	visibility=[WeatherTempMinMaxYear!="undefined"] {
+					Frame {
+						Text item=WeatherTempMinMaxYear
+						Chart item=gWeatherChartTempYear	period=Y refresh=300000
+						Text item=WeatherTempMinDateYear
+						Text item=WeatherTempMaxDateYear
+					}
+				}
+				Text item=WeatherTempMinMaxEver		icon="temperature"	visibility=[WeatherTempMinMaxEver!="undefined"] {
+					Frame {
+						Text item=WeatherTempMinMaxEver
+						//Chart item=gWeatherChartTempEver	period=Y refresh=300000
+						Text item=WeatherTempMinDateEver
+						Text item=WeatherTempMaxDateEver
+					}
+				}
+
+				Text item=WeatherHumidity {
+					Frame {
+						Switch item=WeatherChartPeriod label="Luftfeuchtigkeit [%%]"	icon="humidity" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherHumidity	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherHumidity	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherHumidity	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherHumidity	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+				
+				Text item=WeatherPressure 	valuecolor=[WeatherPressure=="NULL"="lightgray",WeatherPressure<970="red",<990="orange",<1020="green",>=1020="blue"]  {
+					Frame {
+						Switch item=WeatherChartPeriod label="Luftdruck [hPa]"	icon="presure"	mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherPressure period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherPressure period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherPressure period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherPressure period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherRainCounter {
+					Frame {
+						Switch item=WeatherChartPeriod label="Regenzähler [mm]"	icon="rain" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherRainCounter	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherRainCounter	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherRainCounter	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherRainCounter	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherRainPerYear {
+					Frame {
+						Switch item=WeatherChartPeriod label="Regen pro Jahr [mm]"	icon="rain" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherRainPerYear	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherRainPerYear	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherRainPerYear	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherRainPerYear	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherRainPerHour {
+					Frame {
+						Switch item=WeatherChartPeriod label="Regen pro Stunde [mm/h]"	icon="rain" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherRainPerHour	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherRainPerHour	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherRainPerHour	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherRainPerHour	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+		
+				Text item=WeatherWindSpeed {
+					Frame {
+						Switch item=WeatherChartPeriod label="Windgeschwindigskeits [km/h]"	icon="wind" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherWindSpeed	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherWindSpeed	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherWindSpeed	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherWindSpeed	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherWindDirection {
+					Frame {
+						Switch item=WeatherChartPeriod label="Windrichtung [°]"	icon="winddirection" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherWindDirection	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherWindDirection	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherWindDirection	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherWindDirection	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+/*
+				Text item=WeatherBrightness {
+					Frame {
+						Switch item=WeatherChartPeriod label="Helligkeitsverlauf"	icon="sun_clouds" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherBrightness	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherBrightness	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherBrightness	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherBrightness	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+*/
+				Text item=DarkBright {
+					Frame {
+						Switch item=WeatherChartPeriod label="Helligkeitsverlauf"	icon="daynight" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=DarkBright	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=DarkBright	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=DarkBright	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=DarkBright	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherSunshineDurationToday {
+					Frame {
+						Switch item=WeatherChartPeriod label="Sonnenscheindauer [min/d]"	icon="sun_clouds" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=WeatherSunshineDurationToday	period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=WeatherSunshineDurationToday	period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=WeatherSunshineDurationToday	period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=WeatherSunshineDurationToday	period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+				Text item=WeatherClouds			visibility=[WeatherClouds!="NULL"]
+				
+				Text item=Cistern_Percent {
+					Frame {
+						Switch item=WeatherChartPeriod label="Zisternenlevel [%%]"	icon="cistern" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=Cistern_Percent period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=Cistern_Percent period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=Cistern_Percent period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=Cistern_Percent period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+				Text item=Cistern_m3 {
+					Frame {
+						Switch item=WeatherChartPeriod label="Zisternenfüllvolumen [m3]"	icon="cistern" mappings=[1="T", 2="W", 3="M", 4="J"]
+						Chart item=Cistern_m3 period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+						Chart item=Cistern_m3 period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+						Chart item=Cistern_m3 period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+						Chart item=Cistern_m3 period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+					}
+				}
+
+				Text item=WeatherLastUpdate 	icon="time"	valuecolor=[WeatherLastUpdate<=10="default", WeatherLastUpdate>10="orange", WeatherLastUpdate>15="red"]
+			}
+		}
+	}
+	Frame label= "Haus" {
+		Group	item=gDG
+		Group	item=gEG
+		Group	item=gUG	
+		Group	item=gOutdoor
+	}
+	Frame label="Zentral" {
+		Switch	item=ShuttersOpen	label="Rollläden auf"	icon="rollershutter-20"	mappings=[ON="Auf"]
+		Switch	item=ShuttersClose	label="Rollläden zu"	icon="rollershutter-80" mappings=[OFF="Zu"]
+//		Switch	item=gLights 		label="Panik - alle Lichter an" icon="siren"	mappings=[ON="Alles an"]
+//		Switch	item=gLights 		label="Haus verlassen - alle Lichter/Steckdosen aus" icon="light-off"	mappings=[OFF="Alles aus"]
+		Group	item=gLights
+		Group	item=gSockets
+		Group	item=gDoors
+		Group	item=gWindows
+		Group	item=gShutters
+		Group	item=gHeating
+		Group	item=gTempGetSet
+		Switch 	item=SunProtection
+		Switch 	item=LifeSimulation
+		Switch 	item=IntrusionDetection
+	}
+	Frame label="Gruppen" {
+		Group	item=gKNX
+		Group	item=gHomematic
+		Group	item=gBattery
+		Group	item=gBatteryState
+		Group	item=gMode
+		Group	item=gTempSet
+		//Group	item=gTemperature
+		Text	item=gTemperature {
+			Frame {
+				Switch item=WeatherChartPeriod label="Temperatur [°C]"	icon="temperature" mappings=[1="T", 2="W", 3="M", 4="J"]
+				Chart item=gTemperature period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+				Chart item=gTemperature period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+				Chart item=gTemperature period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+				Chart item=gTemperature period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+			}
+		}
+
+		Group	item=gError
+		Group	item=gSignal
+		Group	item=gWeatherStation
+		Group	item=gWeather
+		Group	item=gAstro
+		Group	item=gCistern
+		Group	item=gSolarBattery
+		Text	item=SB_SOC {
+			Frame {
+				Switch item=WeatherChartPeriod label="Battery Ladezustand [%%]"	icon="battery" mappings=[1="T", 2="W", 3="M", 4="J"]
+				Chart item=SB_SOC period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+				Chart item=SB_SOC period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+				Chart item=SB_SOC period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+				Chart item=SB_SOC period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+			}
+			Frame {
+				Chart item=gSBCchart period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+				Chart item=gSBCchart period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+				Chart item=gSBCchart period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+				Chart item=gSBCchart period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+			}
+			Frame {
+				Chart item=gSBPowerchart period=D refresh=300000	legend=true visibility=[WeatherChartPeriod==1]
+				Chart item=gSBPowerchart period=W refresh=300000	legend=true visibility=[WeatherChartPeriod==2,WeatherChartPeriod=="NULL"]
+				Chart item=gSBPowerchart period=M refresh=300000	legend=true visibility=[WeatherChartPeriod==3]
+				Chart item=gSBPowerchart period=Y refresh=300000	legend=true visibility=[WeatherChartPeriod==4]
+			}
+			Frame {
+				Text item=SB_ConsumptionPerYear
+				Text item=SB_ConsumptionEverMax
+				Text item=SB_PVenergyPerYear
+				Text item=SB_PVenergyEverMax
+				Text item=SB_PVpowerPerYear
+				Text item=SB_PVpowerEverMax
+				Text item=SB_ConsumptionPeakPerYear
+				Text item=SB_ConsumptionPeakEverMax
+			}
+		}
+	}
+}

@@ -1,0 +1,47 @@
+Group All
+Group gEG 				"Erdgeschoß"	<groundfloor>	(All)
+Group gDG 				"Dachgeschoß"	<firstfloor>	(All)
+Group gUG 				"Untergeschoß"	<cellar> 		(All)
+Group gOutdoor 			"Außenbereich"	<garden> 		(All)
+
+Group gEG_Flur 			"Flur" 			<corridor> 		(gEG)
+Group gEG_Buero 		"Büro" 			<office> 		(gEG)
+Group gEG_WC 			"WC" 			<toilet> 		(gEG)
+Group gEG_Bad 			"Bad" 			<bath> 			(gEG)
+Group gEG_SZ 			"Schlafzimmer" 	<bedroom> 		(gEG)
+Group gEG_Kueche 		"Küche" 		<kitchen> 		(gEG)
+Group gEG_EZ 			"Esszimmer" 	<diningroom> 	(gEG)
+Group gEG_WZ 			"Wohnzimmer" 	<sofa>		 	(gEG)
+
+Group gDG_Galerie 		"Galerie" 		<corridor> 		(gDG)
+Group gDG_Bad 			"Bad" 			<bath> 			(gDG)
+Group gDG_NOzimmer 		"Zimmer Nils" 	<boy_2> 		(gDG)
+Group gDG_GZ		 	"Gästezimmer" 	<bedroom> 		(gDG)
+Group gDG_SOzimmer 		"Zimmer Lucie" 	<girl_2> 		(gDG)
+Group gDG_SWzimmer 		"Zimmer Amélie" <girl_3> 		(gDG)
+
+Group gUG_Flur 			"Flur" 			<corridor> 		(gUG)
+Group gUG_Bad 			"Bad" 			<bath> 			(gUG)
+Group gUG_SZ 			"Schlafzimmer" 	<bedroom> 		(gUG)
+Group gUG_Kueche 		"Küche" 		<kitchen> 		(gUG)
+Group gUG_WZ 			"Wohnzimmer" 	<sofa> 			(gUG)
+Group gUG_Keller		"Keller"		<cellar>		(gUG)
+
+/* active groups */
+Group:Switch:OR(ON, OFF) 		gLights 		"Alle Lichter [(%d)]" 				<light>			(All)
+Group:Switch:OR(ON, OFF) 		gSockets		"Alle Steckdosen [(%d)]" 			<poweroutlet>	(All)
+Group:Number:MAX		 		gHeating 		"aktive Heizungen [(%d)]" 			<heating> 		(All)
+Group:Number:AVG 				gTemperature	"Raumtemperatur (Ø) [%.1f °C]" 		<temperature>	(All)
+Group:Contact:OR(OPEN, CLOSED) 	gDoors 			"Offene Türen [(%d)]"				<door>			(All)
+Group:Contact:OR(OPEN, CLOSED) 	gWindows 		"Offene Fenster [(%d)]"				<contact>		(All)
+Group:Rollershutter:OR(UP, DOWN)	gShutters	"Rollläden [(%d)]"					<rollershutter>	(All)
+Group:Contact:OR(OPEN, CLOSED)	gFire			"Rauchmelder [(%d)]"				<fire>			(All)
+
+/* Bewohnt Simulation */
+Switch LifeSimulation	"Bewohnt Simulation"	<presence>
+
+/* Einbruchdetektion */
+Switch IntrusionDetection	"Einbruchdetektion"	<presence>
+
+/* Einbruchdetektion */
+Switch SunProtection	"Beschattung"			<markise>

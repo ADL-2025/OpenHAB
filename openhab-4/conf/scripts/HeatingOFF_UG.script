@@ -1,0 +1,6 @@
+Heating_UG_Bad_SetModeManual.sendCommand(4.5)
+Heating_UG_SZ_SetModeManual.sendCommand(4.5)
+Heating_UG_Flur_SetModeManual.sendCommand(4.5)
+Heating_UG_Kueche_SetModeManual.sendCommand(4.5)
+Heating_UG_WZ_O_SetModeManual.sendCommand(4.5)
+Heating_UG_WZ_S_SetModeManual.sendCommand(4.5)

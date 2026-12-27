@@ -1,0 +1,7 @@
+CLOSED=zu
+OPEN=offen
+NULL=undefiniert
+-=Unbekannt
+
+false=zu
+ture=offen

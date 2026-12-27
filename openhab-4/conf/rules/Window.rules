@@ -1,0 +1,255 @@
+
+// ************************************************
+// DG Window rules
+// ************************************************
+
+rule "DG Bad If window open then stop heating"
+when
+	Item Window_DG_Bad_State changed
+then
+	if (Window_DG_Bad_State.state == OPEN) { 
+		Heating_DG_Bad_SetModeAuto.sendCommand(OFF)
+		Heating_DG_Bad_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_Bad_SetModeManual.sendCommand(17.0)
+		Heating_DG_Bad_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "DG Galerie If window open then stop heating"
+when
+	Item Window_DG_Galerie changed
+then
+	if (Window_DG_Galerie.state == OPEN) { 
+		Heating_DG_Galerie_SetModeAuto.sendCommand(OFF)
+		Heating_DG_Galerie_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_Galerie_SetModeManual.sendCommand(17.0)
+		Heating_DG_Galerie_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "DG If GZ window open then stop heating"
+when
+	Item Window_DG_GZ changed
+then
+	if (Window_DG_GZ.state == OPEN) { 
+		Heating_DG_GZ_SetModeAuto.sendCommand(OFF)
+		Heating_DG_GZ_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_GZ_SetModeManual.sendCommand(17.0)
+		Heating_DG_GZ_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "DG NOZ If window open then stop heating"
+when
+	Item Window_DG_NO_State changed
+then
+	if (Window_DG_NO_State.state == OPEN) { 
+		Heating_DG_NOzimmer_SetModeAuto.sendCommand(OFF)
+		Heating_DG_NOzimmer_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_NOzimmer_SetModeManual.sendCommand(17.0)
+		Heating_DG_NOzimmer_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "DG SOZ If window open then stop heating"
+when
+	Item Window_DG_SOzimmer changed
+then
+	if (Window_DG_SOzimmer.state == OPEN) { 
+		Heating_DG_SOzimmer_SetModeAuto.sendCommand(OFF)
+		Heating_DG_SOzimmer_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_SOzimmer_SetModeManual.sendCommand(17.0)
+		Heating_DG_SOzimmer_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "DG SWZ If window open then stop heating"
+when
+	Item Window_DG_SWzimmer changed
+then
+	if (Window_DG_SWzimmer.state == OPEN) { 
+		Heating_DG_SWzimmer_SetModeAuto.sendCommand(OFF)
+		Heating_DG_SWzimmer_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_DG_SWzimmer_SetModeManual.sendCommand(17.0)
+		Heating_DG_SWzimmer_SetModeAuto.sendCommand(ON)
+	}
+end
+
+// ************************************************
+// EG Window rules
+// ************************************************
+
+rule "EG Haustür If window open then stop heating"
+when
+	Item Door_EG_Haustuer changed
+then
+	if (Door_EG_Haustuer.state == OPEN) { 
+		Heating_EG_Flur_SetModeAuto.sendCommand(OFF)
+		Heating_EG_Flur_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_Flur_SetModeManual.sendCommand(17.0)
+		Heating_EG_Flur_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "EG Büro If window open then stop heating"
+when
+	Item Window_EG_Buero_L changed or
+	Item Window_EG_Buero_R changed
+then
+	if ((Window_EG_Buero_L.state == OPEN) || (Window_EG_Buero_R.state == OPEN)) { 
+		Heating_EG_Buero_SetModeAuto.sendCommand(OFF)
+		Heating_EG_Buero_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_Buero_SetModeManual.sendCommand(17.0)
+		Heating_EG_Buero_SetModeAuto.sendCommand(ON)
+	}	
+end
+
+rule "EG WC If window open then stop heating"
+when
+	Item Window_EG_WC changed
+then
+	if (Window_EG_WC.state == OPEN) { 
+		Heating_EG_WC_SetModeAuto.sendCommand(OFF)
+		Heating_EG_WC_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_WC_SetModeManual.sendCommand(17.0)
+		Heating_EG_WC_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "EG Bad If window open then stop heating"
+when
+	Item Window_EG_Bad changed
+then
+	if (Window_EG_Bad.state == OPEN) { 
+		Heating_EG_Bad_SetModeAuto.sendCommand(OFF)
+		Heating_EG_Bad_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_Bad_SetModeManual.sendCommand(17.0)
+		Heating_EG_Bad_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "EG SZ If window open then stop heating"
+when
+	Item Window_EG_SZ_L changed or
+	Item Window_EG_SZ_R changed or
+	Item Door_EG_SZ changed
+then
+	if ((Window_EG_SZ_L.state == OPEN) || (Window_EG_SZ_R.state == OPEN) || (Door_EG_SZ.state == OPEN)) { 
+		Heating_EG_SZ_SetModeAuto.sendCommand(OFF)
+		Heating_EG_SZ_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_SZ_SetModeManual.sendCommand(17.0)
+		Heating_EG_SZ_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "EG Küche/EZ/WZ If window open then stop heating"
+when
+	Item Window_EG_Kueche changed or
+	Item Window_EG_EZ changed or
+	Item Door_EG_EZ changed or
+	Item Door_EG_WZ changed
+then
+	if ((Window_EG_Kueche.state == OPEN) || (Window_EG_EZ.state == OPEN) || (Door_EG_EZ.state == OPEN) || (Door_EG_WZ.state == OPEN))  { 
+		Heating_EG_EZ_O_SetModeAuto.sendCommand(OFF)
+		Heating_EG_EZ_S_SetModeAuto.sendCommand(OFF)
+		Heating_EG_WZ_SetModeAuto.sendCommand(OFF)
+		Heating_EG_EZ_O_SetModeManual.sendCommand(4.5)
+		Heating_EG_EZ_S_SetModeManual.sendCommand(4.5)
+		Heating_EG_WZ_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_EG_EZ_O_SetModeManual.sendCommand(17.0)
+		Heating_EG_EZ_S_SetModeManual.sendCommand(17.0)
+		Heating_EG_WZ_SetModeManual.sendCommand(17.0)
+		Heating_EG_EZ_O_SetModeAuto.sendCommand(ON)
+		Heating_EG_EZ_S_SetModeAuto.sendCommand(ON)
+		Heating_EG_WZ_SetModeAuto.sendCommand(ON)
+	}
+end
+
+// ************************************************
+// UG Window rules
+// ************************************************
+
+rule "UG Bad If window open then stop heating"
+when
+	Item Window_UG_Bad_State changed
+then
+	if (Window_UG_Bad_State.state == OPEN) { 
+		Heating_UG_Bad_SetModeAuto.sendCommand(OFF)
+		Heating_UG_Bad_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_UG_Bad_SetModeManual.sendCommand(17.0)
+		Heating_UG_Bad_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "UG SZ If window open then stop heating"
+when
+	Item Window_UG_SZ_L_State changed or
+	Item Window_UG_SZ_R_State changed
+then
+	if ((Window_UG_SZ_L_State.state == OPEN) || (Window_UG_SZ_R_State.state == OPEN)) { 
+		Heating_UG_SZ_SetModeAuto.sendCommand(OFF)
+		Heating_UG_SZ_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_UG_SZ_SetModeManual.sendCommand(17.0)
+		Heating_UG_SZ_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "UG Flur If window open then stop heating"
+when
+	Item Door_UG_Flur_State changed
+then
+	if (Door_UG_Flur_State.state == OPEN) { 
+		Heating_UG_Flur_SetModeAuto.sendCommand(OFF)
+		Heating_UG_Flur_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_UG_Flur_SetModeManual.sendCommand(17.0)
+		Heating_UG_Flur_SetModeAuto.sendCommand(ON)
+	}
+end
+
+
+rule "UG Küche If window open then stop heating"
+when
+	Item Window_UG_Kueche_State changed
+then
+	if (Window_UG_Kueche_State.state == OPEN) { 
+		Heating_UG_Kueche_SetModeAuto.sendCommand(OFF)
+		Heating_UG_Kueche_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_UG_Kueche_SetModeManual.sendCommand(17.0)
+		Heating_UG_Kueche_SetModeAuto.sendCommand(ON)
+	}
+end
+
+rule "UG WZ If window open then stop heating"
+when
+	Item Window_UG_WZ_O_L_State changed or
+	Item Window_UG_WZ_O_R_State changed or
+	Item Window_UG_WZ_S_State changed
+then
+	if ((Window_UG_WZ_O_L_State.state == OPEN) || (Window_UG_WZ_O_R_State.state == OPEN) || (Window_UG_WZ_S_State.state == OPEN)) { 
+		Heating_UG_WZ_O_SetModeAuto.sendCommand(OFF)
+		Heating_UG_WZ_S_SetModeAuto.sendCommand(OFF)
+		Heating_UG_WZ_O_SetModeManual.sendCommand(4.5)
+		Heating_UG_WZ_S_SetModeManual.sendCommand(4.5)
+	} else {
+		Heating_UG_WZ_O_SetModeManual.sendCommand(17.0)
+		Heating_UG_WZ_S_SetModeManual.sendCommand(17.0)
+		Heating_UG_WZ_O_SetModeAuto.sendCommand(ON)
+		Heating_UG_WZ_S_SetModeAuto.sendCommand(ON)
+	}
+end

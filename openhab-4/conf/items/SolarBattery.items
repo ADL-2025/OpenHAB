@@ -1,0 +1,122 @@
+Group	gSolarBattery		"SolarBattery"			<battery>
+Group	gSBCchart			"SolarBatteryChart"		<battery>
+Group	gSBPowerchart		"SolarPowerChart"		<battery>
+Group	gSBPowerMaxchart	"SolarPowerMacChart"	<battery>
+
+/*
+Number:Energy Consumption { channel="sonnen:sonnenbattery:solarbat:consumption" }
+Number:Energy GridFeeding { channel="sonnen:sonnenbattery:solarbat:gridFeedIn" }
+Number BatteryLevel { channel="sonnen:sonnenbattery:solarbat:batteryLevel" }
+Switch FlowConsumptionBattery { channel="sonnen:sonnenbattery:solarbat:flowConsumptionBattery" }
+
+batteryChargingState			Switch			read	Indicates if the Battery is charging at that moment
+batteryCharging					Number:Energy	read	Indicates the actual current charging the Battery. Otherwise 0.
+batteryDischargingState			Switch			read	Indicates if the Battery is discharging at that moment
+batteryDischarging				Number:Energy	read	Indicates the actual current discharging the Battery. Otherwise 0.
+batteryFeedIn					Number:Energy	read	Indicates the actual charging current of the Battery in watt
+batteryDischarging				Number:Energy	read	Indicates the actual current discharging the Battery in watt
+consumption						Number:Energy	read	Indicates the actual consumption of the consumer in watt
+gridFeedIn						Number:Energy	read	Indicates the actual current feeding to the Grid in watt.0 if nothing is feeded
+gridConsumption					Number:Energy	read	Indicates the actual current consumption from the Grid in watt.0 if nothing is received
+solarProduction					Number:Energy	read	Indicates the actual production of the Solar system in watt
+batteryLevel					Number			read	Indicates the actual Battery Level in % from 0 - 100
+flowConsumptionBatteryState		Switch			read	Indicates if there is a current flow from Battery towards Consumption
+flowConsumptionGridState		Switch			read	Indicates if there is a current flow from Grid towards Consumption
+flowConsumptionProductionState	Switch			read	Indicates if there is a current flow from Solar Production towards Consumption
+flowGridBatteryState			Switch			read	Indicates if there is a current flow from Grid towards Battery
+flowProductionBatteryState		Switch			read	Indicates if there is a current flow from Production towards Battery
+flowProductionGridState			Switch			read	Indicates if there is a current flow from Production towards Grid
+*/
+
+Number		   SB_SOC				"Batterie Ladezustand [%d %%]"		<battery>   (gSolarBattery, gSBCchart) 	{ channel="sonnen:sonnenbattery:solarbat:batteryLevel" }
+/*
+Number:Energy  SB_PowerConsumption	"Stromverbrauch aktuell [%d W]"		<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:consumption" }
+Number:Energy  SB_PVpower			"Solaranlage Produktion [%d W]"		<sun>		(gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:solarProduction" }
+//Number  SB_ChargingRaw		"Batterie Ent/Laden [%d W]"				<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Pac_total_W)]" }
+//Number  SB_PVinjectionRaw		"Einspeisung/Bezug [%d W]"				<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.GridFeedIn_W)]" }
+Number:Energy  SB_Charging			"Batterie Laden [%d W]"				<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:batteryCharging" }
+Number:Energy  SB_UnCharging		"Batterie Entladen [%d W]"			<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:batteryDischarging" }
+Number:Energy  SB_GridFeedIn		"Einspeisung [%d W]"				<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:gridFeedIn" }
+Number:Energy  SB_GridSupply		"Netzbezug [%d W]"					<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:gridConsumption" }
+//Number  SB_Sac1				"Sac1 [%d W]"							<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Sac1)]" }
+//Number  SB_Sac2				"Sac2 [%d W]"							<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Sac2)]" }
+//Number  SB_Sac3				"Sac3 [%d W]"							<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Sac3)]" }
+//Number  SB_Uac				"Uac [%d VAC]"							<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Uac)]" }
+//Number  SB_Ubat				"Ubat [%d VDC]"							<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Ubat)]" }
+//Number  SB_Apparent_output	"Apparent_output [%d W]"				<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.Apparent_output)]" }
+//Number  SB_OperatingMode		"OperatingMode [%d]"					<energy>    (gSolarBattery) { http="<[solarbat:1000:JSONPATH($.OperatingMode)]" }
+
+Number:Energy 	SB_ConsumptionToday	"Energieverbrauch pro Tag [%.2f kWh]"			<energy>	(gSolarBattery, gSBPowerchart)
+Number:Energy 	SB_ConsumptionPerYear	"maximaler Energieverbrauch pro Tag [%.2f kWh]"	<energy>	(gSolarBattery)
+Number:Energy 	SB_ConsumptionEverMax	"maximaler Energieverbrauch jemals [%.2f kWh]"	<energy>	(gSolarBattery)
+
+Number:Energy 	SB_PVenergyToday		"Energieerzeugung pro Tag [%.2f kWh]"			<energy>	(gSolarBattery, gSBPowerchart)
+Number:Energy 	SB_PVenergyPerYear	"maximale Energieerzeugung pro Tag [%.2f kWh]"	<energy>	(gSolarBattery)
+Number:Energy 	SB_PVenergyEverMax		"maximale Energieerzeugung jemals [%.2f kWh]"	<energy>	(gSolarBattery)
+
+Number:Energy 	SB_PVpowerToday		"PowerPeak des Tages [%.2f kW]"					<energy>	(gSolarBattery, gSBPowerchart)
+Number:Energy 	SB_PVpowerPerYear		"maximaler PowerPeak des Jahres [%.2f kW]"		<energy>	(gSolarBattery)
+Number:Energy 	SB_PVpowerEverMax		"maximaler PowerPeak jemals [%.2f kW]"			<energy>	(gSolarBattery)
+*/
+Number SB_PowerConsumption		"Stromverbrauch aktuell [%d W]"		<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:consumption" }
+Number SB_PVpower				"Solaranlage Produktion [%d W]"		<sun>		(gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:solarProduction" }
+Number SB_Charging				"Batterie Laden [%d W]"				<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:batteryCharging" }
+Number SB_UnCharging			"Batterie Entladen [%d W]"			<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:batteryDischarging" }
+Number SB_GridFeedIn			"Einspeisung [%d W]"				<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:gridFeedIn" }
+Number SB_GridSupply			"Netzbezug [%d W]"					<energy>    (gSolarBattery, gSBCchart)	{ channel="sonnen:sonnenbattery:solarbat:gridConsumption" }
+
+Number SB_ConsumptionToday		"heutiger EnergieVerbrauch [%.2f kWh]"				<energy>	(gSolarBattery, gSBPowerchart)
+Number SB_ConsumptionPerYear	"max. TagesEnergieVerbrauch des Jahres [%.2f kWh]"	<energy>	(gSolarBattery)
+Number SB_ConsumptionEverMax	"max. TagesEnergieVerbrauch jemals [%.2f kWh]"		<energy>	(gSolarBattery)
+
+Number SB_PVenergyToday		"heutige EnergieErzeugung [%.2f kWh]"				<energy>	(gSolarBattery, gSBPowerchart)
+Number SB_PVenergyPerYear		"max. TagesEnergieErzeugung des Jahres [%.2f kWh]"	<energy>	(gSolarBattery)
+Number SB_PVenergyEverMax		"max. TagesEnergieErzeugung jemals [%.2f kWh]"		<energy>	(gSolarBattery)
+
+Number SB_PVpowerToday			"heutiger PowerPeak [%.2f kW]"						<energy>	(gSolarBattery, gSBPowerchart)
+Number SB_PVpowerPerYear		"max. TagesPowerPeak des Jahres [%.2f kW]"			<energy>	(gSolarBattery)
+Number SB_PVpowerEverMax		"max. TagesPowerPeak jemals [%.2f kW]"				<energy>	(gSolarBattery)
+
+Number SB_ConsumptionPeakToday		"heutiger VerbrauchsPeak [%.2f kW]"				<energy>	(gSolarBattery, gSBPowerchart)
+Number SB_ConsumptionPeakPerYear	"max. TagesVerbrauchsPeak des Jahres [%.2f kW]"	<energy>	(gSolarBattery)
+Number SB_ConsumptionPeakEverMax	"max. TagesVerbrauchsPeak jemals [%.2f kW]"		<energy>	(gSolarBattery)
+
+Switch SB_BatteryCharging			"BatteryCharging [%s]"				<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:batteryChargingState" }
+Switch SB_BatteryDischarging		"BatteryDischarging [%s]"			<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:batteryDischargingState" }
+Switch SB_FlowConsumptionBattery	"Flow Battery > Consumption [%s]"	<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:flowConsumptionBatteryState" }
+Switch SB_FlowConsumptionGrid		"Flow Grid > Consumption [%s]"		<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:flowConsumptionGridState" }
+Switch SB_FlowConsumptionProduction	"Flow Production > Consumption [%s]"	<onoff>    (gSolarBattery) 	{ channel="sonnen:sonnenbattery:solarbat:flowConsumptionProductionState" }
+Switch SB_FlowGridBattery			"Flow Battery > Grid [%s]"			<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:flowGridBatteryState" }
+Switch SB_FlowProductionBattery		"Flow Battery > Production [%s]"	<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:flowProductionBatteryState" }
+Switch SB_FlowProductionGrid		"Flow Grid > Production [%s]"		<onoff>    (gSolarBattery)	{ channel="sonnen:sonnenbattery:solarbat:flowProductionGridState" }
+
+/*
+http://192.168.2.69:8080/api/v1/status
+
+{"Apparent_output":230
+"BackupBuffer":"0"
+"BatteryCharging":false
+"BatteryDischarging":false
+"Consumption_W":2365
+"Fac":50
+"FlowConsumptionBattery":false
+"FlowConsumptionGrid":true
+"FlowConsumptionProduction":true
+"FlowGridBattery":false
+"FlowProductionBattery":false
+"FlowProductionGrid":false
+"GridFeedIn_W":-2365
+"IsSystemInstalled":1
+"OperatingMode":"2"
+"Pac_total_W":-5
+"Production_W":4
+"RSOC":5
+"Sac1":77
+"Sac2":76
+"Sac3":78
+"SystemStatus":"OnGrid"
+"Timestamp":"2020-04-13 00:48:36"
+"USOC":0
+"Uac":233
+"Ubat":48}
+*/

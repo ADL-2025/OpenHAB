@@ -1,0 +1,87 @@
+import java.lang.Math
+
+//Zisternenradius und -länge
+var Number R = 1.1
+var Number L = 2.05
+
+// Cistern_LevelRaw kodiert 0..20mA auf 0,0m..5,0m
+// Cistern_LevelRawMin = 3.92
+var Number CisternLevelRawMax = 10.88
+var Number maxDiff = 0.02
+
+rule "Zisternen Level gemittelt"
+when
+	Item Cistern_LevelRaw received update
+then
+	var Number signumDiff = 1.0
+	var Number LevelCorrectedPercent
+	var Number diff
+	
+	if (!(Cistern_LevelRawMin.state instanceof Number)) {
+		Cistern_LevelRawMin.postUpdate(5.0)
+	}
+	if (!(Cistern_LevelRawMax.state instanceof Number)) {
+		Cistern_LevelRawMax.postUpdate(8.0)
+	}
+
+	if ((Cistern_LevelRaw.state as Number) < (Cistern_LevelRawMin.state as Number)) {
+		Cistern_LevelRawMin.postUpdate(Cistern_LevelRaw.state as Number)
+		logInfo("INFO","new Cistern_LevelRawMin: " + Cistern_LevelRawMin.state.toString)
+	}
+/* code zum ermitteln des Cistern_LevelRawMax
+	if ((Cistern_LevelRaw.state as Number) > (Cistern_LevelRawMax.state as Number)) {
+		Cistern_LevelRawMax.postUpdate(Cistern_LevelRaw.state as Number)
+		logInfo("INFO","new Cistern_LevelRawMax: " + Cistern_LevelRawMax.state.toString)
+	}
+*/
+
+	LevelCorrectedPercent = 100.0 * ((Cistern_LevelRaw.state as Number) - (Cistern_LevelRawMin.state as Number)) / (CisternLevelRawMax - (Cistern_LevelRawMin.state as Number))
+
+	if (LevelCorrectedPercent > 100.0) {
+		LevelCorrectedPercent = 100.0
+	}
+	if (LevelCorrectedPercent < 0.0) {
+		LevelCorrectedPercent = 0.0
+	}
+
+	// sicher stellen, dass Cistern_Level eine Number ist
+	if (!(Cistern_Level.state instanceof Number)) {
+		Cistern_Level.postUpdate(LevelCorrectedPercent)
+	}
+	
+	// Differenz berechnen
+	diff = LevelCorrectedPercent - (Cistern_Percent.state as Number)
+	
+	// Signum der Differenz berechnen
+	if (diff < 0.0) {
+		diff = -diff
+		signumDiff = -1.0
+	}
+	// Ausreißer eliminieren
+	if (diff > maxDiff) {
+		logInfo("WARN","Cistern_Level difference to large: " + diff.toString + " - limited to: " + maxDiff.toString)
+		LevelCorrectedPercent = LevelCorrectedPercent + (maxDiff * signumDiff)
+	}
+	
+	// Prozentualen Zisternenfüllstand setzen
+	Cistern_Percent.postUpdate(LevelCorrectedPercent)
+	// Zisternenfüllstand in [m] berechnen
+	Cistern_Level.postUpdate(2.0 * R * LevelCorrectedPercent / 100.0)
+end
+
+rule "Zisternen Level in m3 berechnen"
+when
+	Item Cistern_Level received update
+then
+	var Number H = Cistern_Level.state as Number
+	var Number acosTerm = (R - H) / R
+	var Number sqrtTerm = 2.0 * R * H - H*H
+	if (sqrtTerm < 0.0) {
+		logInfo("WARN","Cistern_Level H  > 2R: " + H.toString + " > " + (2.0 * R).toString)
+	} else {
+		// Volume
+		var Number V = L * (R*R * Math::acos(acosTerm.doubleValue) - (R - H) * Math::sqrt(sqrtTerm.doubleValue))
+		//logInfo("INFO","Cistern_Level [m3]: " + V.toString)
+		Cistern_m3.postUpdate(V)
+	}
+end

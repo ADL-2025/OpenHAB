@@ -1,0 +1,13 @@
+[0..1[=Windstille
+[1..6[=leiser Zug
+[6..12[=leichte Brise
+[12..20[=schwache Brise
+[20..29[=mäßige Brise
+[29..39[=frische Brise
+[39..50[=starker Wind
+[50..62[=steifer Wind
+[62..75[=stürmischer Wind
+[75..89[=Sturm
+[89..103[=schwerer Sturm
+[103..118[=orkanartiger Sturm
+[118..400[=Orkan

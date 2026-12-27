@@ -1,0 +1,11 @@
+if (Rollladen_DG_Galerie.state < 100) {
+	// first close the window
+	Window_DG_Galerie.sendCommand(0)
+	// then wait until closed
+	createTimer(now.plusSeconds(30.intValue)) [|
+		// if closed then close the shutter
+		Rollladen_DG_Galerie.sendCommand(100)
+		// and finally open the window again
+		Window_DG_Galerie.sendCommand(100)
+	] 
+}

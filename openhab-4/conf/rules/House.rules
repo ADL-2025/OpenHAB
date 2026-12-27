@@ -1,0 +1,290 @@
+//import java.lang.String.*
+
+val HellDunkelThresshold = 50
+val mailActions = getActions("mail","mail:smtp:vodafoneSmtp")
+
+rule "If SunProtection is ON"
+when
+	Time cron "0 0/15 * * * ?"
+then
+	if (SunProtection.state == ON) {
+		Window_DG_Galerie.sendCommand(100.0) 
+	}
+end
+
+
+rule "If SunProtection is switched to ON"
+when
+	Item SunProtection changed to ON
+then
+	// first close the window
+	Window_DG_Galerie.sendCommand(0.0)
+	// then wait until closed
+	createTimer(now.plusSeconds(30.intValue)) [|
+		// if closed then close the shutter
+		Rollladen_DG_Galerie.sendCommand(100.0)
+		// and finally open the window
+		Window_DG_Galerie.sendCommand(100.0)
+	] 
+end
+
+
+rule "Haustür Schloss abgeschlossen"
+when
+	Item Lock_EG_Haustuer changed
+then
+	if (Lock_EG_Haustuer.state == CLOSED) {
+		gLights.send(OFF)
+		gSockets.send(OFF)
+		LifeSimulation.setState(ON)
+		//IntrusionDetection.setState(ON)
+		logInfo("INFO","Lock_EG_Haustuer changed to CLOSED")
+	} else {
+		LifeSimulation.setState(OFF)
+		//IntrusionDetection.setState(OFF)
+		logInfo("INFO","Lock_EG_Haustuer changed to OPEN")
+	}
+end
+
+rule "EG_HaustuerSchloss to OPEN"
+when
+	Item EG_HaustuerSchloss changed to ON
+then
+	createTimer(now.plusSeconds(5.intValue)) [|
+		EG_HaustuerSchloss.sendCommand(OFF)
+	] 
+end
+
+
+
+rule "initialize Dunstabzughaube to ON"
+when
+	System started
+then
+	Plug_EG_Kueche.sendCommand(ON)
+	createTimer(now.plusMinutes(5.intValue)) [|
+		Plug_EG_Kueche.sendCommand(ON)
+	] 
+end
+
+rule "Dunstabzughaube to OFF"
+when
+	Item Plug_EG_Kueche changed to OFF
+then
+	createTimer(now.plusMinutes(5.intValue)) [|
+		Plug_EG_Kueche.sendCommand(ON)
+	] 
+end
+
+rule "Dunstabzughaube to ON"
+when
+	Item Door_EG_Haustuer changed to OPEN or
+	Item Window_UG_L changed to OPEN or
+	Item Window_UG_R changed to OPEN or
+	Item Window_DG_Galerie changed to UP or
+	Item Window_EG_Kueche changed to OPEN or
+	Item Window_EG_EZ changed to OPEN or 
+	Item Door_EG_EZ changed to OPEN or
+	Item Door_EG_WZ changed to OPEN
+then
+	Plug_EG_Kueche.sendCommand(ON)
+end
+
+
+/*
+rule "set DarkBright object"
+when
+	Item WeatherBrightness changed
+then
+	if ((WeatherBrightness.state as DecimalType) > (HellDunkelThresshold + 1)) {
+		DarkBright.sendCommand(ON)
+		logInfo("INFO","DarkBright is set to ON")
+	}
+	if ((WeatherBrightness.state as DecimalType) < (HellDunkelThresshold - 1)) {
+		DarkBright.sendCommand(OFF)
+		logInfo("INFO","DarkBright is set to OFF")
+	}
+end
+*/
+rule "set Luminosity_Aussen_Haustuer object to bright/OPEN"
+when
+	System started
+then
+	Luminosity_Aussen_Haustuer.state = OPEN
+end
+
+
+rule "set DarkBright object ON/OFF"
+when
+	Item Luminosity_Aussen_Hof changed or
+	Item Luminosity_Aussen_Terrasse changed or
+	Item Luminosity_Aussen_Haustuer changed or
+	Item Luminosity_Aussen_Balkon changed
+then
+	if ((Luminosity_Aussen_Hof.state == OPEN) &&
+		(Luminosity_Aussen_Terrasse.state == OPEN) &&
+		(Luminosity_Aussen_Haustuer.state == OPEN) &&
+		(Luminosity_Aussen_Balkon.state == OPEN)) {
+		DarkBright.sendCommand(ON)
+		logInfo("INFO","DarkBright is set to ON")
+	}
+	if ((Luminosity_Aussen_Hof.state == CLOSED) ||
+		(Luminosity_Aussen_Terrasse.state == CLOSED) ||
+		(Luminosity_Aussen_Haustuer.state == CLOSED) ||
+		(Luminosity_Aussen_Balkon.state == CLOSED)) {
+		DarkBright.sendCommand(OFF)
+		logInfo("INFO","DarkBright is set to OFF")
+	}
+end
+
+rule "reset DarkBright object"
+when
+	Item Sunrise_Event changed to ON
+then
+	DarkBright.sendCommand(ON)
+	logInfo("INFO","Sunrise_Event occurred")
+end
+
+
+rule "set DarkBright object"
+when
+	Item Sunset_Event changed to ON
+then
+	if((WeatherBrightness.state as Number) < HellDunkelThresshold) {
+		DarkBright.sendCommand(OFF)
+	}
+	logInfo("INFO","Sunset_Event occurred")
+end
+
+
+rule "initialize DarkBright object"
+when
+	System started
+then
+	val goodMorning = now.withHour(0).withMinute(0).withSecond(0).plusHours(6)
+	val goodNight = now.withHour(0).withMinute(0).withSecond(0).plusHours(18)
+	if(now.isAfter(goodMorning) && now.isBefore(goodNight)) {
+		DarkBright.send(ON)
+		logInfo("INFO","DarkBright is initialized to ON")
+	} else {
+		DarkBright.send(OFF)
+		logInfo("INFO","DarkBright is initialized to OFF")
+	}
+end
+
+
+rule "Licht an, wenn die Haustür EG geöffnet wird"
+when
+	Item Door_EG_Haustuer changed to OPEN
+then
+	if (DarkBright.state == OFF) {
+		Light_EG_Flur.send(ON)
+		Light_Aussen_Haustuer.send(ON)
+	}
+end
+
+
+rule "Licht an, wenn die Haustür UG geöffnet wird"
+when
+	Item Door_UG_Flur_State changed to OPEN
+then
+	if (DarkBright.state == OFF) {
+		Light_Aussen_Hof.send(ON)
+	}
+end
+
+
+rule "Update time every minute"
+when
+	Time cron "0 * * * * ?"
+then
+	DateAndTime.postUpdate(new DateTimeType())
+end
+
+
+rule "send email on system started"
+when
+	System started
+then
+	mailActions.sendMail("axel.kaske@nexgo.de", "!!! openHAB system started !!!", "")
+end
+
+
+rule "Update moon rise and moon set time"
+when
+	Item Moonrise_Time changed or
+	Item Moonset_Time changed or
+	System started
+then
+	var String tempStr = ""
+	if ((Moonrise_Time != NULL) && (Moonrise_Time.state != NULL)) {
+		tempStr = tempStr + Moonrise_Time.state.format("%tR")
+	}
+	if ((Moonset_Time != NULL) && (Moonset_Time.state != NULL)) {
+		tempStr = tempStr + "  ͡  " + Moonset_Time.state.format("%tR")
+	}
+	Moonrise_set_Time.postUpdate(tempStr)
+end
+
+
+rule "Adventlight on in the morning"
+when
+	Time cron "0 30 5 * * ?"
+then
+	GarageAdventLight.sendCommand(ON)
+	Steckdose1.sendCommand(ON)
+	Steckdose2.sendCommand(ON)
+end
+
+rule "Adventlight on"
+when
+	Item DarkBright changed to OFF or
+	System started
+then
+	if(DarkBright.state == OFF) {
+		GarageAdventLight.sendCommand(ON)
+		Steckdose1.sendCommand(ON)
+		Steckdose2.sendCommand(ON)
+	}
+end
+
+rule "Adventlight off"
+when
+	Item DarkBright changed to ON or
+	System started
+then
+	if(DarkBright.state == ON) {
+		GarageAdventLight.sendCommand(OFF)
+		Steckdose1.sendCommand(OFF)
+		Steckdose2.sendCommand(OFF)
+	}
+end
+
+rule "Adventlight off at midnight"
+when
+	Time cron "0 0 0 * * ?"
+then
+	GarageAdventLight.sendCommand(OFF)
+	Steckdose1.sendCommand(OFF)
+	Steckdose2.sendCommand(OFF)
+end
+
+rule "Garage Links Taster"
+when
+	Item GarageLinksTaster changed to ON
+then
+	createTimer(now.plusSeconds(2.intValue)) [|
+		GarageLinksTaster.sendCommand(OFF)
+	] 
+	
+end	
+
+rule "Garage Rechts Taster"
+when
+	Item GarageRechtsTaster changed to ON
+then
+	createTimer(now.plusSeconds(2.intValue)) [|
+		GarageRechtsTaster.sendCommand(OFF)
+	] 
+	
+end	

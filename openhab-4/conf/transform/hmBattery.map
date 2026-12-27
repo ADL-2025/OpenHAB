@@ -1,0 +1,8 @@
+OFF=VOLL
+ON=LEER
+CLOSED=VOLL
+OPEN=LEER
+-=unbekannt
+NULL=unbekannt
+0=LEER
+1=VOLL

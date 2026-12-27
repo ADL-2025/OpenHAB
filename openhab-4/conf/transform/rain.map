@@ -1,0 +1,6 @@
+1=Regen
+0=kein Regen
+-=unbekannt
+ON=Regen
+OFF=kein Regen
+NULL=unbekannt

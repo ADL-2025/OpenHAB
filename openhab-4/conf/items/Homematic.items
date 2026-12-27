@@ -1,0 +1,403 @@
+Group 				gHomematic	"Homematic Objekte"			<homematic>
+Group:Number:MIN	gBattery	"Batterie [%.1f V]"			<battery>
+Group:Switch:MAX	gBatteryState	"Batterie [MAP(hmBattery.map):%s]"	<battery>
+Group:Number:MAX	gTempSet	"Temperatur	[%.1f °C]"		<temperature>
+Group:String		gMode		"Heizungsmodi"				<heating>
+Group:String		gError		"Fehler [%s]"				<smiley>
+Group:Number:MIN	gSignal		"Signalstärke [MAP(hmSignal.map):%d]"			<network>
+Group:String		gTempGetSet	"Raum-/Heizungstemperatur"	<temperature>
+
+// Heizungsthermostate
+Group gDG_Bad_H	"DG Bad Heizung"	<heating>	(gDG_Bad)
+String Heating_DG_Bad_Get_SetTemp			"DG Bad Temperature [%s]"				<temperature>	(gDG_Bad_H, gTempGetSet)
+Number Heating_DG_Bad_GetTemp 				"DG Bad Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gDG_Bad_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_Bad_SetTemp 				"DG Bad Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gDG_Bad_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#SET_TEMPERATURE" }
+Number Heating_DG_Bad_Valve 				"DG Bad Ventil [%d %%]"					<heating>		(gHomematic, gDG_Bad_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#VALVE_STATE" }
+Number Heating_DG_Bad_Battery 				"DG Bad Batterie [%.1f V]"				<battery>		(gHomematic, gDG_Bad_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#BATTERY_STATE" }
+Switch Heating_DG_Bad_BatteryLow			"DG Bad Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gDG_Bad_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:0#LOWBAT" }
+String Heating_DG_Bad_Error	 				"DG Bad Fehler [%s]"					<smiley>		(gHomematic, gDG_Bad_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#FAULT_REPORTING" }
+String Heating_DG_Bad_GetMode 				"DG Bad Mode [%s]"						<heating>		(gHomematic, gDG_Bad_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#CONTROL_MODE" }
+Switch Heating_DG_Bad_SetModeAuto 			"DG Bad Auto Mode"										(gHomematic, gDG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#AUTO_MODE" }
+Number:Temperature Heating_DG_Bad_SetModeManual 		"DG Bad Manuel Mode"		<heating>		(gHomematic, gDG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#MANU_MODE" }
+Number Heating_DG_Bad_SetModeBoost 			"DG Bad Boost Mode [%s]"				<heating>		(gHomematic, gDG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:4#BOOST_MODE" }
+Number Heating_DG_Bad_Signal				"DG Bad Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gDG_Bad_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:PEQ2166771:0#SIGNAL_STRENGTH"}
+
+Group gDG_Galerie_H	"DG Galerie Heizung"	<heating>	(gDG_Galerie)
+String Heating_DG_Galerie_Get_SetTemp		"DG Galerie Temperature [%s]"			<temperature>	(gDG_Galerie_H, gTempGetSet)
+Number Heating_DG_Galerie_GetTemp 			"DG Galerie Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_Galerie_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_Galerie_SetTemp 			"DG Galerie Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_Galerie_H, gTempSet)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#SET_TEMPERATURE" }
+Number Heating_DG_Galerie_Valve 			"DG Galerie Ventil [%d %%]"				<heating>		(gHomematic, gDG_Galerie_H, gHeating)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#VALVE_STATE" }
+Number Heating_DG_Galerie_Battery 			"DG Galerie Batterie [%.1f V]"			<battery>		(gHomematic, gDG_Galerie_H, gBattery)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#BATTERY_STATE" }
+Switch Heating_DG_Galerie_BatteryLow		"DG Galerie Batterie Status [MAP(hmBattery.map):%s]"	<battery>		(gHomematic, gDG_Galerie_H, gBatteryState)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:0#LOWBAT" }
+String Heating_DG_Galerie_Error	 			"DG Galerie Fehler [%s]"				<smiley>		(gHomematic, gDG_Galerie_H, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#FAULT_REPORTING" }
+String Heating_DG_Galerie_GetMode 			"DG Galerie Mode [%s]"					<heating>		(gHomematic, gDG_Galerie_H, gMode)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#CONTROL_MODE" }
+Switch Heating_DG_Galerie_SetModeAuto 		"DG Galerie Auto Mode"									(gHomematic, gDG_Galerie_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#AUTO_MODE" }
+Number:Temperature Heating_DG_Galerie_SetModeManual 	"DG Galerie Manuel Mode"	<heating>		(gHomematic, gDG_Galerie_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#MANU_MODE" }
+Number Heating_DG_Galerie_SetModeBoost 		"DG Galerie Boost Mode [%s]"			<heating>		(gHomematic, gDG_Galerie_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:4#BOOST_MODE" }
+Number Heating_DG_Galerie_Signal			"DG Galerie Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gDG_Galerie_H, gSignal)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847184:0#SIGNAL_STRENGTH"}
+
+Group gDG_GZ_H	"DG GZ Heizung"	<heating>	(gDG_GZ)
+String Heating_DG_GZ_Get_SetTemp			"DG GZ Temperature [%s]"				<temperature>	(gDG_GZ_H, gTempGetSet)
+Number Heating_DG_GZ_GetTemp 				"DG GZ Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gDG_GZ_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_GZ_SetTemp 				"DG GZ Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gDG_GZ_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#SET_TEMPERATURE" }
+Number Heating_DG_GZ_Valve 					"DG GZ Ventil [%d %%]"					<heating>		(gHomematic, gDG_GZ_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#VALVE_STATE" }
+Number Heating_DG_GZ_Battery 				"DG GZ Batterie [%.1f V]"				<battery>		(gHomematic, gDG_GZ_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#BATTERY_STATE" }
+Switch Heating_DG_GZ_BatteryLow				"DG GZ Batterie Status [MAP(hmBattery.map):%s]"			<battery>		(gHomematic, gDG_GZ_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:0#LOWBAT" }
+String Heating_DG_GZ_Error	 				"DG GZ Fehler [%s]"						<smiley>		(gHomematic, gDG_GZ_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#FAULT_REPORTING" }
+String Heating_DG_GZ_GetMode 				"DG GZ Mode [%s]"						<heating>		(gHomematic, gDG_GZ_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#CONTROL_MODE" }
+Switch Heating_DG_GZ_SetModeAuto 			"DG GZ Auto Mode"										(gHomematic, gDG_GZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#AUTO_MODE" }
+Number:Temperature Heating_DG_GZ_SetModeManual 			"DG GZ Manuel Mode"			<heating>		(gHomematic, gDG_GZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#MANU_MODE" }
+Number Heating_DG_GZ_SetModeBoost 			"DG GZ Boost Mode [%s]"					<heating>		(gHomematic, gDG_GZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:4#BOOST_MODE" }
+Number Heating_DG_GZ_Signal					"DG GZ Heizung Signalstärke [MAP(hmSignal.map):%d]"	    <network>		(gHomematic, gDG_GZ_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847218:0#SIGNAL_STRENGTH"}
+
+Group gDG_NO_H	"DG NO Heizung"	<heating>	(gDG_NOzimmer)
+String Heating_DG_NOzimmer_Get_SetTemp		"DG NOzimmer Temperature [%s]"			<temperature>	(gDG_NO_H, gTempGetSet)
+Number Heating_DG_NOzimmer_GetTemp 			"DG NOzimmer Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_NO_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_NOzimmer_SetTemp 			"DG NOzimmer Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_NO_H, gTempSet)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#SET_TEMPERATURE" }
+Number Heating_DG_NOzimmer_Valve 			"DG NOzimmer Ventil [%d %%]"			<heating>		(gHomematic, gDG_NO_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#VALVE_STATE" }
+Number Heating_DG_NOzimmer_Battery 			"DG NOzimmer Batterie [%.1f V]"			<battery>		(gHomematic, gDG_NO_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#BATTERY_STATE" }
+Switch Heating_DG_NOzimmer_BatteryLow		"DG NOzimmer Batterie Status [MAP(hmBattery.map):%s]"	<battery>		(gHomematic, gDG_NO_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:0#LOWBAT" }
+String Heating_DG_NOzimmer_Error	 		"DG NOzimmer Fehler [%s]"				<smiley>		(gHomematic, gDG_NO_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#FAULT_REPORTING" }
+String Heating_DG_NOzimmer_GetMode 			"DG NOzimmer Mode [%s]"					<heating>		(gHomematic, gDG_NO_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#CONTROL_MODE" }
+Switch Heating_DG_NOzimmer_SetModeAuto 		"DG NOzimmer Auto Mode"									(gHomematic, gDG_NO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#AUTO_MODE" }
+Number:Temperature Heating_DG_NOzimmer_SetModeManual 	"DG NOzimmer Manuel Mode"	<heating>		(gHomematic, gDG_NO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#MANU_MODE" }
+Number Heating_DG_NOzimmer_SetModeBoost 	"DG NOzimmer Boost Mode [%s]"			<heating>		(gHomematic, gDG_NO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:4#BOOST_MODE" }
+Number Heating_DG_NOzimmer_Signal			"DG NOzimmer Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gDG_NO_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847122:0#SIGNAL_STRENGTH"}
+
+Group gDG_SO_H	"DG SO Heizung"	<heating>	(gDG_SOzimmer)
+String Heating_DG_SOzimmer_Get_SetTemp		"DG SOzimmer Temperature [%s]"			<temperature>	(gDG_SO_H, gTempGetSet)
+Number Heating_DG_SOzimmer_GetTemp 			"DG SOzimmer Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_SO_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_SOzimmer_SetTemp 			"DG SOzimmer Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_SO_H, gTempSet)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#SET_TEMPERATURE" }
+Number Heating_DG_SOzimmer_Valve 			"DG SOzimmer Ventil [%d %%]"			<heating>		(gHomematic, gDG_SO_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#VALVE_STATE" }
+Number Heating_DG_SOzimmer_Battery 			"DG SOzimmer Batterie [%.1f V]"			<battery>		(gHomematic, gDG_SO_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#BATTERY_STATE" }
+Switch Heating_DG_SOzimmer_BatteryLow 		"DG SOzimmer Batterie Status [MAP(hmBattery.map):%s]"	<battery>		(gHomematic, gDG_SO_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:0#LOWBAT" }
+String Heating_DG_SOzimmer_Error	 		"DG SOzimmer Fehler [%s]"				<smiley>		(gHomematic, gDG_SO_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#FAULT_REPORTING" }
+String Heating_DG_SOzimmer_GetMode 			"DG SOzimmer Mode [%s]"					<heating>		(gHomematic, gDG_SO_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#CONTROL_MODE" }
+Switch Heating_DG_SOzimmer_SetModeAuto 		"DG SOzimmer Auto Mode"									(gHomematic, gDG_SO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#AUTO_MODE" }
+Number:Temperature Heating_DG_SOzimmer_SetModeManual 	"DG SOzimmer Manuel Mode"	<heating>		(gHomematic, gDG_SO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#MANU_MODE" }
+Number Heating_DG_SOzimmer_SetModeBoost 	"DG SOzimmer Boost Mode [%s]"			<heating>		(gHomematic, gDG_SO_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:4#BOOST_MODE" }
+Number Heating_DG_SOzimmer_Signal			"DG SOzimmer Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gDG_SO_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846782:0#SIGNAL_STRENGTH"}
+
+Group gDG_SW_H	"DG SW Heizung"	<heating>	(gDG_SWzimmer)
+String Heating_DG_SWzimmer_Get_SetTemp		"DG SWzimmer Temperature [%s]"			<temperature>	(gDG_SW_H, gTempGetSet)
+Number Heating_DG_SWzimmer_GetTemp 			"DG SWzimmer Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_SW_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#ACTUAL_TEMPERATURE" }
+Number Heating_DG_SWzimmer_SetTemp 			"DG SWzimmer Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gDG_SW_H, gTempSet)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#SET_TEMPERATURE" }
+Number Heating_DG_SWzimmer_Valve 			"DG SWzimmer Ventil [%d %%]"			<heating>		(gHomematic, gDG_SW_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#VALVE_STATE" }
+Number Heating_DG_SWzimmer_Battery 			"DG SWzimmer Batterie [%.1f V]"			<battery>		(gHomematic, gDG_SW_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#BATTERY_STATE" }
+Switch Heating_DG_SWzimmer_BatteryLow		"DG SWzimmer Batterie Status [MAP(hmBattery.map):%s]"	<battery>		(gHomematic, gDG_SW_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:0#LOWBAT" }
+String Heating_DG_SWzimmer_Error	 		"DG SWzimmer Fehler [%s]"				<smiley>		(gHomematic, gDG_SW_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#FAULT_REPORTING" }
+String Heating_DG_SWzimmer_GetMode 			"DG SWzimmer Mode [%s]"					<heating>		(gHomematic, gDG_SW_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#CONTROL_MODE" }
+Switch Heating_DG_SWzimmer_SetModeAuto 		"DG SWzimmer Auto Mode"									(gHomematic, gDG_SW_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#AUTO_MODE" }
+Number:Temperature Heating_DG_SWzimmer_SetModeManual 	"DG SWzimmer Manuel Mode"	<heating>		(gHomematic, gDG_SW_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#MANU_MODE" }
+Number Heating_DG_SWzimmer_SetModeBoost 	"DG SWzimmer Boost Mode [%s]"			<heating>		(gHomematic, gDG_SW_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:4#BOOST_MODE" }
+Number Heating_DG_SWzimmer_Signal			"DG SWzimmer Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gDG_SW_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847110:0#SIGNAL_STRENGTH"}
+
+Group gEG_Bad_H	"EG Bad Heizung"	<heating>	(gEG_Bad)
+String Heating_EG_Bad_Get_SetTemp			"EG Bad Temperature [%s]"				<temperature>	(gEG_Bad_H, gTempGetSet)
+Number Heating_EG_Bad_GetTemp 				"EG Bad Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_Bad_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_Bad_SetTemp 				"EG Bad Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_Bad_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#SET_TEMPERATURE" }
+Number Heating_EG_Bad_Valve 				"EG Bad Ventil [%d %%]"					<heating>		(gHomematic, gEG_Bad_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#VALVE_STATE" }
+Number Heating_EG_Bad_Battery 				"EG Bad Batterie [%.1f V]"				<battery>		(gHomematic, gEG_Bad_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#BATTERY_STATE" }
+Switch Heating_EG_Bad_BatteryLow			"EG Bad Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gEG_Bad_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:0#LOWBAT" }
+String Heating_EG_Bad_Error	 				"EG Bad Fehler [%s]"					<smiley>		(gHomematic, gEG_Bad_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#FAULT_REPORTING" }
+String Heating_EG_Bad_GetMode 				"EG Bad Mode [%s]"						<heating>		(gHomematic, gEG_Bad_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#CONTROL_MODE" }
+Switch Heating_EG_Bad_SetModeAuto 			"EG Bad Auto Mode"										(gHomematic, gEG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#AUTO_MODE" }
+Number:Temperature Heating_EG_Bad_SetModeManual 		"EG Bad Manuel Mode"		<heating>		(gHomematic, gEG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#MANU_MODE" }
+Number Heating_EG_Bad_SetModeBoost 			"EG Bad Boost Mode [%s]"				<heating>		(gHomematic, gEG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:4#BOOST_MODE" }
+Number Heating_EG_Bad_Signal				"EG Bad Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gEG_Bad_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0783686:0#SIGNAL_STRENGTH"}
+
+Group gEG_Buero_H	"EG Büro Heizung"	<heating>	(gEG_Buero)
+String Heating_EG_Buero_Get_SetTemp			"EG Büro Temperature [%s]"				<temperature>	(gEG_Buero_H, gTempGetSet)
+Number Heating_EG_Buero_GetTemp 			"EG Büro Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_Buero_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_Buero_SetTemp 			"EG Büro Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_Buero_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#SET_TEMPERATURE" }
+Number Heating_EG_Buero_Valve 				"EG Büro Ventil [%d %%]"				<heating>		(gHomematic, gEG_Buero_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#VALVE_STATE" }
+Number Heating_EG_Buero_Battery 			"EG Büro Batterie [%.1f V]"				<battery>		(gHomematic, gEG_Buero_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#BATTERY_STATE" }
+Switch Heating_EG_Buero_BatteryLow			"EG Büro Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gEG_Buero_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:0#LOWBAT" }
+String Heating_EG_Buero_Error	 			"EG Büro Fehler [%s]"					<smiley>		(gHomematic, gEG_Buero_H, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#FAULT_REPORTING" }
+String Heating_EG_Buero_GetMode 			"EG Büro Mode [%s]"						<heating> 		(gHomematic, gEG_Buero_H, gMode)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#CONTROL_MODE" }
+Switch Heating_EG_Buero_SetModeAuto 		"EG Büro Auto Mode"										(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#AUTO_MODE" }
+Number:Temperature Heating_EG_Buero_SetModeManual 		"EG Büro Manuel Mode"		<heating>		(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#MANU_MODE" }
+//Number Heating_EG_Buero_SetModeBoost 		"EG Büro Boost Mode [%s]"				<heating>		(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#BOOST_MODE" }
+Number Heating_EG_Buero_Signal				"EG Büro Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gEG_Buero_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:0#SIGNAL_STRENGTH"}
+
+Group gEG_Flur_H	"EG Flur Heizung"	<heating>	(gEG_Flur)
+String Heating_EG_Flur_Get_SetTemp			"EG Flur Temperature [%s]"				<temperature>	(gEG_Flur_H, gTempGetSet)
+Number Heating_EG_Flur_GetTemp 				"EG Flur Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_Flur_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_Flur_SetTemp 				"EG Flur Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_Flur_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#SET_TEMPERATURE" }
+Number Heating_EG_Flur_Valve 				"EG Flur Ventil [%d %%]"				<heating>		(gHomematic, gEG_Flur_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#VALVE_STATE" }
+Number Heating_EG_Flur_Battery 				"EG Flur Batterie [%.1f V]"				<battery>		(gHomematic, gEG_Flur_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#BATTERY_STATE" }
+Switch Heating_EG_Flur_BatteryLow			"EG Flur Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gEG_Flur_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:0#LOWBAT" }
+String Heating_EG_Flur_Error	 			"EG Flur Fehler [%s]"					<smiley>		(gHomematic, gEG_Flur_H, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#FAULT_REPORTING" }
+String Heating_EG_Flur_GetMode 				"EG Flur Mode [%s]"						<heating>		(gHomematic, gEG_Flur_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#CONTROL_MODE" }
+Switch Heating_EG_Flur_SetModeAuto 			"EG Flur Auto Mode"										(gHomematic, gEG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#AUTO_MODE" }
+Number:Temperature Heating_EG_Flur_SetModeManual 		"EG Flur Manuel Mode"		<heating>		(gHomematic, gEG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#MANU_MODE" }
+Number Heating_EG_Flur_SetModeBoost 		"EG Flur Boost Mode [%s]"				<heating>		(gHomematic, gEG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:4#BOOST_MODE" }
+Number Heating_EG_Flur_Signal				"EG Flur Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gEG_Flur_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0786117:0#SIGNAL_STRENGTH"}
+
+Group gEG_WC_H	"EG WC Heizung"	<heating>	(gEG_WC)
+String Heating_EG_WC_Get_SetTemp			"EG WC Temperature [%s]"				<temperature>	(gEG_WC_H, gTempGetSet)
+Number Heating_EG_WC_GetTemp 				"EG WC Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_WC_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_WC_SetTemp 				"EG WC Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_WC_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#SET_TEMPERATURE" }
+Number Heating_EG_WC_Valve 					"EG WC Ventil [%d %%]"					<heating>		(gHomematic, gEG_WC_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#VALVE_STATE" }
+Number Heating_EG_WC_Battery 				"EG WC Batterie [%.1f V]"				<battery>		(gHomematic, gEG_WC_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#BATTERY_STATE" }
+Switch Heating_EG_WC_BatteryLow 			"EG WC Batterie Status [MAP(hmBattery.map):%s]"			<battery>		(gHomematic, gEG_WC_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:0#LOWBAT" }
+String Heating_EG_WC_Error	 				"EG WC Fehler [%s]"						<smiley>		(gHomematic, gEG_WC_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#FAULT_REPORTING" }
+String Heating_EG_WC_GetMode 				"EG WC Mode [%s]"						<heating>		(gHomematic, gEG_WC_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#CONTROL_MODE" }
+Switch Heating_EG_WC_SetModeAuto 			"EG WC Auto Mode"										(gHomematic, gEG_WC_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#AUTO_MODE" }
+Number:Temperature Heating_EG_WC_SetModeManual 			"EG WC Manuel Mode"			<heating>		(gHomematic, gEG_WC_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#MANU_MODE" }
+Number Heating_EG_WC_SetModeBoost 			"EG WC Boost Mode [%s]"					<heating>		(gHomematic, gEG_WC_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:4#BOOST_MODE" }
+Number Heating_EG_WC_Signal					"EG WC Heizung Signalstärke [MAP(hmSignal.map):%d]"	    <network>		(gHomematic, gEG_WC_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846628:0#SIGNAL_STRENGTH"}
+
+Group gEG_SZ_H	"EG SZ Heizung"	<heating>	(gEG_SZ)
+String Heating_EG_SZ_Get_SetTemp			"EG SZ Temperature [%s]"				<temperature>	(gEG_SZ_H, gTempGetSet)
+Number Heating_EG_SZ_GetTemp 				"EG SZ Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_SZ_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_SZ_SetTemp 				"EG SZ Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_SZ_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#SET_TEMPERATURE" }
+Number Heating_EG_SZ_Valve 					"EG SZ Ventil [%d %%]"					<heating>		(gHomematic, gEG_SZ_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#VALVE_STATE" }
+Number Heating_EG_SZ_Battery 				"EG SZ Batterie [%.1f V]"				<battery>		(gHomematic, gEG_SZ_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#BATTERY_STATE" }
+Switch Heating_EG_SZ_BatteryLow				"EG SZ Batterie Status [MAP(hmBattery.map):%s]"			<battery>		(gHomematic, gEG_SZ_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:0#LOWBAT" }
+String Heating_EG_SZ_Error	 				"EG SZ Fehler [%s]"						<smiley>		(gHomematic, gEG_SZ_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#FAULT_REPORTING" }
+String Heating_EG_SZ_GetMode 				"EG SZ Mode [%s]"						<heating>		(gHomematic, gEG_SZ_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#CONTROL_MODE" }
+Switch Heating_EG_SZ_SetModeAuto 			"EG SZ Auto Mode"										(gHomematic, gEG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#AUTO_MODE" }
+Number:Temperature Heating_EG_SZ_SetModeManual 			"EG SZ Manuel Mode"			<heating>		(gHomematic, gEG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#MANU_MODE" }
+Number Heating_EG_SZ_SetModeBoost 			"EG SZ Boost Mode [%s]"					<heating>		(gHomematic, gEG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:4#BOOST_MODE" }
+Number Heating_EG_SZ_Signal					"EG SZ Heizung Signalstärke [MAP(hmSignal.map):%d]"	    <network>		(gHomematic, gEG_SZ_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:QEQ1461749:0#SIGNAL_STRENGTH"}
+
+Group gEG_WZ_H	"EG WZ Heizung"	<heating>	(gEG_WZ)
+String Heating_EG_WZ_Get_SetTemp			"EG WZ Temperature [%s]"				<temperature>	(gEG_WZ_H, gTempGetSet)
+Number Heating_EG_WZ_GetTemp 				"EG WZ Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_WZ_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_WZ_SetTemp 				"EG WZ Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gEG_WZ_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#SET_TEMPERATURE" }
+Number Heating_EG_WZ_Valve 					"EG WZ Ventil [%d %%]"					<heating>		(gHomematic, gEG_WZ_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#VALVE_STATE" }
+Number Heating_EG_WZ_Battery 				"EG WZ Batterie [%.1f V]"				<battery>		(gHomematic, gEG_WZ_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#BATTERY_STATE" }
+Switch Heating_EG_WZ_BatteryLow 			"EG WZ Batterie Status [MAP(hmBattery.map):%s]"			<battery>		(gHomematic, gEG_WZ_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:0#LOWBAT" }
+String Heating_EG_WZ_Error	 				"EG WZ Fehler [%s]"						<smiley>		(gHomematic, gEG_WZ_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#FAULT_REPORTING" }
+String Heating_EG_WZ_GetMode 				"EG WZ Mode [%s]"						<heating>		(gHomematic, gEG_WZ_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#CONTROL_MODE" }
+Switch Heating_EG_WZ_SetModeAuto 			"EG WZ Auto Mode"										(gHomematic, gEG_WZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#AUTO_MODE" }
+Number:Temperature Heating_EG_WZ_SetModeManual 			"EG WZ Manuel Mode"			<heating>		(gHomematic, gEG_WZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#MANU_MODE" }
+Number Heating_EG_WZ_SetModeBoost 			"EG WZ Boost Mode [%s]"					<heating>		(gHomematic, gEG_WZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:4#BOOST_MODE" }
+Number Heating_EG_WZ_Signal					"EG WZ Heizung Signalstärke [MAP(hmSignal.map):%d]"	    <network>		(gHomematic, gEG_WZ_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846682:0#SIGNAL_STRENGTH"}
+
+Group gEG_EZ_H_O	"EG EZ Ost Heizung"	<heating>	(gEG_EZ)
+String Heating_EG_EZ_O_Get_SetTemp			"EG EZ Ost Temperature [%s]"			<temperature>	(gEG_EZ_H_O, gTempGetSet)
+Number Heating_EG_EZ_O_GetTemp 				"EG EZ Ost Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_EZ_H_O, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_EZ_O_SetTemp 				"EG EZ Ost Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_EZ_H_O, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#SET_TEMPERATURE" }
+Number Heating_EG_EZ_O_Valve 				"EG EZ Ost Ventil [%d %%]"				<heating>		(gHomematic, gEG_EZ_H_O, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#VALVE_STATE" }
+Number Heating_EG_EZ_O_Battery 				"EG EZ Ost Batterie [%.1f V]"			<battery>		(gHomematic, gEG_EZ_H_O, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#BATTERY_STATE" }
+Switch Heating_EG_EZ_O_BatteryLow 			"EG EZ Ost Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gEG_EZ_H_O, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:0#LOWBAT" }
+String Heating_EG_EZ_O_Error	 			"EG EZ Ost Fehler [%s]"					<smiley>		(gHomematic, gEG_EZ_H_O, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#FAULT_REPORTING" }
+String Heating_EG_EZ_O_GetMode 				"EG EZ Ost Mode [%s]"					<heating>		(gHomematic, gEG_EZ_H_O, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#CONTROL_MODE" }
+Switch Heating_EG_EZ_O_SetModeAuto 			"EG EZ Ost Auto Mode"									(gHomematic, gEG_EZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#AUTO_MODE" }
+Number:Temperature Heating_EG_EZ_O_SetModeManual 		"EG EZ Ost Manuel Mode"		<heating>		(gHomematic, gEG_EZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#MANU_MODE" }
+Number Heating_EG_EZ_O_SetModeBoost 		"EG EZ Ost Boost Mode [%s]"				<heating>		(gHomematic, gEG_EZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:4#BOOST_MODE" }
+Number Heating_EG_EZ_O_Signal				"EG EZ Ost Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gEG_EZ_H_O, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847115:0#SIGNAL_STRENGTH"}
+
+Group gEG_EZ_H_S	"EG EZ Süd Heizung"	<heating>	(gEG_EZ)
+String Heating_EG_EZ_S_Get_SetTemp			"EG EZ Süd Temperature [%s]"			<temperature>	(gEG_EZ_H_S, gTempGetSet)
+Number Heating_EG_EZ_S_GetTemp 				"EG EZ Süd Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_EZ_H_S, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#ACTUAL_TEMPERATURE" }
+Number Heating_EG_EZ_S_SetTemp 				"EG EZ Süd Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gEG_EZ_H_S, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#SET_TEMPERATURE" }
+Number Heating_EG_EZ_S_Valve 				"EG EZ Süd Ventil [%d %%]"				<heating>		(gHomematic, gEG_EZ_H_S, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#VALVE_STATE" }
+Number Heating_EG_EZ_S_Battery 				"EG EZ Süd Batterie [%.1f V]"			<battery>		(gHomematic, gEG_EZ_H_S, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#BATTERY_STATE" }
+Switch Heating_EG_EZ_S_BatteryLow 			"EG EZ Süd Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gEG_EZ_H_S, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:0#LOWBAT" }
+String Heating_EG_EZ_S_Error	 			"EG EZ Süd Fehler [%s]"					<smiley>		(gHomematic, gEG_EZ_H_S, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#FAULT_REPORTING" }
+String Heating_EG_EZ_S_GetMode 				"EG EZ Süd Mode [%s]"					<heating>		(gHomematic, gEG_EZ_H_S, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#CONTROL_MODE" }
+Switch Heating_EG_EZ_S_SetModeAuto 			"EG EZ Süd Auto Mode"									(gHomematic, gEG_EZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#AUTO_MODE" }
+Number:Temperature Heating_EG_EZ_S_SetModeManual 		"EG EZ Süd Manuel Mode"		<heating>		(gHomematic, gEG_EZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#MANU_MODE" }
+Number Heating_EG_EZ_S_SetModeBoost 		"EG EZ Süd Boost Mode [%s]"				<heating>		(gHomematic, gEG_EZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:4#BOOST_MODE" }
+Number Heating_EG_EZ_S_Signal				"EG EZ Süd Signalstärke [MAP(hmSignal.map):%d]"		    <network>		(gHomematic, gEG_EZ_H_S, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847185:0#SIGNAL_STRENGTH"}
+
+Group gUG_Bad_H		"UG Bad Heizung"	<heating>	(gUG_Bad)
+String Heating_UG_Bad_Get_SetTemp			"UG Bad Temperature [%s]"				<temperature>	(gUG_Bad_H, gTempGetSet)
+Number Heating_UG_Bad_GetTemp 				"UG Bad Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gUG_Bad_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_Bad_SetTemp 				"UG Bad Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gUG_Bad_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#SET_TEMPERATURE" }
+Number Heating_UG_Bad_Valve 				"UG Bad Ventil [%d %%]"					<heating>		(gHomematic, gUG_Bad_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#VALVE_STATE" }
+Number Heating_UG_Bad_Battery 				"UG Bad Batterie [%.1f V]"				<battery>		(gHomematic, gUG_Bad_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#BATTERY_STATE" }
+Switch Heating_UG_Bad_BatteryLow 			"UG Bad Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gUG_Bad_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:0#LOWBAT" }
+String Heating_UG_Bad_Error	 				"UG Bad Fehler [%s]"					<smiley>		(gHomematic, gUG_Bad_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#FAULT_REPORTING" }
+String Heating_UG_Bad_GetMode 				"UG Bad Mode [%s]"						<heating>		(gHomematic, gUG_Bad_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#CONTROL_MODE" }
+Switch Heating_UG_Bad_SetModeAuto 			"UG Bad Auto Mode"										(gHomematic, gUG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#AUTO_MODE" }
+Number:Temperature Heating_UG_Bad_SetModeManual 		"UG Bad Manuel Mode"		<heating>		(gHomematic, gUG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#MANU_MODE" }
+Number Heating_UG_Bad_SetModeBoost 			"UG Bad Boost Mode [%s]"				<heating>		(gHomematic, gUG_Bad_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:4#BOOST_MODE" }
+Number Heating_UG_Bad_Signal				"UG Bad Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gUG_Bad_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847188:0#SIGNAL_STRENGTH"}
+
+Group gUG_SZ_H		"UG SZ Heizung"	<heating>	(gUG_SZ)
+String Heating_UG_SZ_Get_SetTemp			"UG SZ Temperature [%s]"				<temperature>	(gUG_SZ_H, gTempGetSet)
+Number Heating_UG_SZ_GetTemp 				"UG SZ Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gUG_SZ_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_SZ_SetTemp 				"UG SZ Soll-Temperature [%.1f °C]"		<temperature>	(gHomematic, gUG_SZ_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#SET_TEMPERATURE" }
+Number Heating_UG_SZ_Valve 					"UG SZ Ventil [%d %%]"					<heating>		(gHomematic, gUG_SZ_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#VALVE_STATE" }
+Number Heating_UG_SZ_Battery 				"UG SZ Batterie [%.1f V]"				<battery>		(gHomematic, gUG_SZ_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#BATTERY_STATE" }
+Switch Heating_UG_SZ_BatteryLow 			"UG SZ Batterie Status [MAP(hmBattery.map):%s]"			<battery>		(gHomematic, gUG_SZ_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:0#LOWBAT" }
+String Heating_UG_SZ_Error	 				"UG SZ Fehler [%s]"						<smiley>		(gHomematic, gUG_SZ_H, gError)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#FAULT_REPORTING" }
+String Heating_UG_SZ_GetMode 				"UG SZ Mode [%s]"						<heating>		(gHomematic, gUG_SZ_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#CONTROL_MODE" }
+Switch Heating_UG_SZ_SetModeAuto 			"UG SZ Auto Mode"										(gHomematic, gUG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#AUTO_MODE" }
+Number:Temperature Heating_UG_SZ_SetModeManual 			"UG SZ Manuel Mode"			<heating>		(gHomematic, gUG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#MANU_MODE" }
+Number Heating_UG_SZ_SetModeBoost 			"UG SZ Boost Mode [%s]"					<heating>		(gHomematic, gUG_SZ_H)					{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:4#BOOST_MODE" }
+Number Heating_UG_SZ_Signal					"UG SZ Heizung Signalstärke [MAP(hmSignal.map):%d]"	    <network>		(gHomematic, gUG_SZ_H, gSignal)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784255:0#SIGNAL_STRENGTH"}
+
+Group gUG_Flur_H	"UG Flur Heizung"	<heating>	(gUG_Flur)
+String Heating_UG_Flur_Get_SetTemp			"UG Flur Temperature [%s]"				<temperature>	(gUG_Flur_H, gTempGetSet)
+Number Heating_UG_Flur_GetTemp 				"UG Flur Ist-Temperature [%.1f °C]"		<temperature>	(gHomematic, gUG_Flur_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_Flur_SetTemp 				"UG Flur Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_Flur_H, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#SET_TEMPERATURE" }
+Number Heating_UG_Flur_Valve 				"UG Flur Ventil [%d %%]"				<heating>		(gHomematic, gUG_Flur_H, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#VALVE_STATE" }
+Number Heating_UG_Flur_Battery 				"UG Flur Batterie [%.1f V]"				<battery>		(gHomematic, gUG_Flur_H, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#BATTERY_STATE" }
+Switch Heating_UG_Flur_BatteryLow 			"UG Flur Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gUG_Flur_H, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:0#LOWBAT" }
+String Heating_UG_Flur_Error	 			"UG Flur Fehler [%s]"					<smiley>		(gHomematic, gUG_Flur_H, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#FAULT_REPORTING" }
+String Heating_UG_Flur_GetMode 				"UG Flur Mode [%s]"						<heating>		(gHomematic, gUG_Flur_H, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#CONTROL_MODE" }
+Switch Heating_UG_Flur_SetModeAuto 			"UG Flur Auto Mode"										(gHomematic, gUG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#AUTO_MODE" }
+Number:Temperature Heating_UG_Flur_SetModeManual	 	"UG Flur Manuel Mode"		<heating>		(gHomematic, gUG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#MANU_MODE" }
+Number Heating_UG_Flur_SetModeBoost 		"UG Flur Boost Mode [%s]"				<heating>		(gHomematic, gUG_Flur_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:4#BOOST_MODE" }
+Number Heating_UG_Flur_Signal				"UG Flur Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gUG_Flur_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846681:0#SIGNAL_STRENGTH"}
+
+Group gUG_Kueche_H	"UG Küche Heizung"	<heating>	(gUG_Kueche)
+String Heating_UG_Kueche_Get_SetTemp		"UG Küche Temperature [%s]"				<temperature>	(gUG_Kueche_H, gTempGetSet)
+Number Heating_UG_Kueche_GetTemp 			"UG Küche Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_Kueche_H, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_Kueche_SetTemp 			"UG Küche Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_Kueche_H, gTempSet)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#SET_TEMPERATURE" }
+Number Heating_UG_Kueche_Valve 				"UG Küche Ventil [%d %%]"				<heating>		(gHomematic, gUG_Kueche_H, gHeating)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#VALVE_STATE" }
+Number Heating_UG_Kueche_Battery 			"UG Küche Batterie [%.1f V]"			<battery>		(gHomematic, gUG_Kueche_H, gBattery)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#BATTERY_STATE" }
+Switch Heating_UG_Kueche_BatteryLow 		"UG Küche Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gUG_Kueche_H, gBatteryState)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:0#LOWBAT" }
+String Heating_UG_Kueche_Error	 			"UG Küche Fehler [%s]"					<smiley>		(gHomematic, gUG_Kueche_H, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#FAULT_REPORTING" }
+String Heating_UG_Kueche_GetMode 			"UG Küche Mode [%s]"					<heating>		(gHomematic, gUG_Kueche_H, gMode)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#CONTROL_MODE" }
+Switch Heating_UG_Kueche_SetModeAuto 		"UG Küche Auto Mode"									(gHomematic, gUG_Kueche_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#AUTO_MODE" }
+Number:Temperature Heating_UG_Kueche_SetModeManual 		"UG Küche Manuel Mode"		<heating>		(gHomematic, gUG_Kueche_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#MANU_MODE" }
+Number Heating_UG_Kueche_SetModeBoost 		"UG Küche Boost Mode [%s]"				<heating>		(gHomematic, gUG_Kueche_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:4#BOOST_MODE" }
+Number Heating_UG_Kueche_Signal				"UG Küche Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gUG_Kueche_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0847221:0#SIGNAL_STRENGTH"}
+
+Group gUG_WZ_H_O	"UG WZ Ost Heizung"	<heating>	(gUG_WZ)
+String Heating_UG_WZ_O_Get_SetTemp			"UG WZ Ost Temperature [%s]"			<temperature>	(gUG_WZ_H_O, gTempGetSet)
+Number Heating_UG_WZ_O_GetTemp 				"UG WZ Ost Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_WZ_H_O, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_WZ_O_SetTemp 				"UG WZ Ost Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_WZ_H_O, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#SET_TEMPERATURE" }
+Number Heating_UG_WZ_O_Valve 				"UG WZ Ost Ventil [%d %%]"				<heating>		(gHomematic, gUG_WZ_H_O, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#VALVE_STATE" }
+Number Heating_UG_WZ_O_Battery 				"UG WZ Ost Batterie [%.1f V]"			<battery>		(gHomematic, gUG_WZ_H_O, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#BATTERY_STATE" }
+Switch Heating_UG_WZ_O_BatteryLow 			"UG WZ Ost Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gUG_WZ_H_O, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:0#LOWBAT" }
+String Heating_UG_WZ_O_Error	 			"UG WZ Ost Fehler [%s]"					<smiley>		(gHomematic, gUG_WZ_H_O, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#FAULT_REPORTING" }
+String Heating_UG_WZ_O_GetMode 				"UG WZ Ost Mode [%s]"					<heating>		(gHomematic, gUG_WZ_H_O, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#CONTROL_MODE" }
+Switch Heating_UG_WZ_O_SetModeAuto 			"UG WZ Ost Auto Mode"									(gHomematic, gUG_WZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#AUTO_MODE" }
+Number:Temperature Heating_UG_WZ_O_SetModeManual 		"UG WZ Ost Manuel Mode"		<heating>		(gHomematic, gUG_WZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#MANU_MODE" }
+Number Heating_UG_WZ_O_SetModeBoost 		"UG WZ Ost Boost Mode [%s]"				<heating>		(gHomematic, gUG_WZ_H_O)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:4#BOOST_MODE" }
+Number Heating_UG_WZ_O_Signal				"UG WZ Ost Signalstärke [MAP(hmSignal.map):%d]"		    <network>		(gHomematic, gUG_WZ_H_O, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:UEQ1322425:0#SIGNAL_STRENGTH"}
+
+Group gUG_WZ_H_S	"UG WZ Süd Heizung"	<heating>	(gUG_WZ)
+String Heating_UG_WZ_S_Get_SetTemp			"UG WZ Süd Temperature [%s]"			<temperature>	(gUG_WZ_H_S, gTempGetSet)
+Number Heating_UG_WZ_S_GetTemp 				"UG WZ Süd Ist-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_WZ_H_S, gTemperature)	{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#ACTUAL_TEMPERATURE" }
+Number Heating_UG_WZ_S_SetTemp 				"UG WZ Süd Soll-Temperature [%.1f °C]"	<temperature>	(gHomematic, gUG_WZ_H_S, gTempSet)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#SET_TEMPERATURE" }
+Number Heating_UG_WZ_S_Valve 				"UG WZ Süd Ventil [%d %%]"				<heating>		(gHomematic, gUG_WZ_H_S, gHeating)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#VALVE_STATE" }
+Number Heating_UG_WZ_S_Battery 				"UG WZ Süd Batterie [%.1f V]"			<battery>		(gHomematic, gUG_WZ_H_S, gBattery)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#BATTERY_STATE" }
+Switch Heating_UG_WZ_S_BatteryLow 			"UG WZ Süd Batterie Status [MAP(hmBattery.map):%s]"		<battery>		(gHomematic, gUG_WZ_H_S, gBatteryState)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:0#LOWBAT" }
+String Heating_UG_WZ_S_Error	 			"UG WZ Süd Fehler [%s]"					<smiley>		(gHomematic, gUG_WZ_H_S, gError)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#FAULT_REPORTING" }
+String Heating_UG_WZ_S_GetMode				"UG WZ Süd Mode [%s]"					<heating>		(gHomematic, gUG_WZ_H_S, gMode)			{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#CONTROL_MODE" }
+Switch Heating_UG_WZ_S_SetModeAuto 			"UG WZ Süd Auto Mode"									(gHomematic, gUG_WZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#AUTO_MODE" }
+Number:Temperature Heating_UG_WZ_S_SetModeManual 		"UG WZ Süd Manuel Mode"		<heating>		(gHomematic, gUG_WZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#MANU_MODE" }
+Number Heating_UG_WZ_S_SetModeBoost 		"UG WZ Süd Boost Mode [%s]"				<heating>		(gHomematic, gUG_WZ_H_S)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:4#BOOST_MODE" }
+Number Heating_UG_WZ_S_Signal				"UG WZ Süd Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gUG_WZ_H_S, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0784622:0#SIGNAL_STRENGTH"}
+
+// Fenster & Tür Kontakte
+
+Switch Garage_Battery						"Garage Batterie [MAP(hmBattery.map):%s]"	<battery>		(gHomematic, gBatteryState)			{ channel = "homematic:HM-SCI-3-FM:MEQ0461274:OEQ0677591:0#LOWBAT"}
+Number Garage_Signal						"Garage Kontakt Signalstärke [MAP(hmSignal.map):%d]"		<network>		(gHomematic, gSignal)				{ channel = "homematic:HM-SCI-3-FM:MEQ0461274:OEQ0677591:0#SIGNAL_STRENGTH"}
+Contact Garage_L_State						"Garage links [MAP(hmContact.map):%s]"		<garagedoor>	(gHomematic, gOutdoor)				{ channel = "homematic:HM-SCI-3-FM:MEQ0461274:OEQ0677591:1#STATE"}
+Contact Garage_R_State						"Garage rechts [MAP(hmContact.map):%s]"		<garagedoor>	(gHomematic, gOutdoor)				{ channel = "homematic:HM-SCI-3-FM:MEQ0461274:OEQ0677591:2#STATE"}
+
+Switch GarageAktor_Battery					"GarageAktor Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gBatteryState)			{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:0#LOWBAT"}
+Number GarageAktor_Signal					"GarageAktor Signalstärke [MAP(hmSignal.map):%d]"			<network>		(gHomematic, gSignal)				{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:0#SIGNAL_STRENGTH"}
+Switch GarageLinksTaster					"Garage Links Taster"						<garagedoor>	(gHomematic, gOutdoor)				{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:1#STATE"}
+Switch GarageRechtsTaster					"Garage Rechts Taster"						<garagedoor>	(gHomematic, gOutdoor)				{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:2#STATE"}
+Switch GarageLight							"Garage Light"								<switch>		(gHomematic, gOutdoor)				{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:3#STATE"}
+Switch GarageAdventLight					"Garage Advent Light"						<switch>		(gHomematic, gOutdoor)				{ channel = "homematic:HM-LC-Sw4-DR:MEQ0461274:OEQ0089821:4#STATE"}
+
+Switch Steckdose1							"Funk-Steckdose 1"							<poweroutlet>	(gHomematic, gEG, gSockets)			{ channel = "homematic:HM-LC-Sw1-Pl-DN-R1:MEQ0461274:PEQ1449827:1#STATE"}
+Switch Steckdose2							"Funk-Steckdose 2"							<poweroutlet>	(gHomematic, gEG, gSockets)			{ channel = "homematic:HM-LC-Sw1-Pl-DN-R1:MEQ0461274:PEQ1449899:1#STATE"}
+
+Group gDG_NO_W	    "Fenster"				<contact>	(gDG_NOzimmer)
+Switch Window_DG_NO_Battery				    "DG_NO Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gDG_NO_W, gBatteryState)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177455:0#LOWBAT"}
+Number Window_DG_NO_Signal				    "DG_NO Kontakt Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, gDG_NO_W, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177455:0#SIGNAL_STRENGTH"}
+Contact Window_DG_NO_State				    "DG_NO Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gDG_NO_W, gWindows)	        { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177455:1#STATE"}
+String Window_DG_NO_Error					"DG_NO Fehler [%s]"							<smiley>	(gHomematic, gDG_NO_W, gError)	            { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177455:1#ERROR"}
+
+Group gDG_Bad_W	    "Fenster"				<contact>	(gDG_Bad)
+Switch Window_DG_Bad_Battery				"DG Bad Batterie [MAP(hmBattery.map):%s]"		<battery>	(gHomematic, gDG_Bad_W, gBatteryState)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177448:0#LOWBAT"}
+Number Window_DG_Bad_Signal				    "DG Bad Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gDG_Bad_W, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177448:0#SIGNAL_STRENGTH"}
+Contact Window_DG_Bad_State			    	"DG Bad Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gDG_Bad_W, gWindows)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177448:1#STATE"}
+String Window_DG_Bad_Error			    	"DG Bad Fehler [%s]"							<smiley>	(gHomematic, gDG_Bad_W, gError)	        { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177448:1#ERROR"}
+
+Group gUG_Bad_W		"Fenster"				<contact>	(gUG_Bad)
+Switch Window_UG_Bad_Battery				"UG Bad Batterie [MAP(hmBattery.map):%s]"		<battery>	(gHomematic, gUG_Bad_W, gBatteryState)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:REQ0540735:0#LOWBAT"}
+Number Window_UG_Bad_Signal					"UG Bad Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_Bad_W, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:REQ0540735:0#SIGNAL_STRENGTH"}
+Contact Window_UG_Bad_State					"UG Bad Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gUG_Bad_W, gWindows)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:REQ0540735:1#STATE"}
+String Window_UG_Bad_Error					"UG Bad Fehler [%s]"							<smiley>	(gHomematic, gUG_Bad_W, gError)		    { channel = "homematic:HM-Sec-SCo:MEQ0461274:REQ0540735:1#ERROR"}
+
+Group gUG_SZ_W_L	"Fenster"				<contact>	(gUG_SZ)
+Switch Window_UG_SZ_L_Battery				"UG SZ links Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_SZ_W_L, gBatteryState)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177493:0#LOWBAT"}
+Number Window_UG_SZ_L_Signal				"UG SZ links Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_SZ_W_L, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177493:0#SIGNAL_STRENGTH"}
+Contact Window_UG_SZ_L_State				"UG SZ links Fenster [MAP(hmContact.map):%s]"	<window>	(gHomematic, gUG_SZ_W_L, gWindows)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177493:1#STATE"}
+String Window_UG_SZ_L_Error					"UG SZ links Fehler [%s]"						<smiley>	(gHomematic, gUG_SZ_W_L, gError)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1177493:1#ERROR"}
+
+Group gUG_SZ_W_R	"Fenster"				<contact>	(gUG_SZ)
+Switch Window_UG_SZ_R_Battery				"UG SZ rechts Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_SZ_W_R, gBatteryState)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175219:0#LOWBAT"}
+Number Window_UG_SZ_R_Signal				"UG SZ rechts Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_SZ_W_R, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175219:0#SIGNAL_STRENGTH"}
+Contact Window_UG_SZ_R_State				"UG SZ rechts Fenster [MAP(hmContact.map):%s]"	<window>	(gHomematic, gUG_SZ_W_R, gWindows)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175219:1#STATE"}
+String Window_UG_SZ_R_Error					"UG SZ rechts Fehler [%s]"						<smiley>	(gHomematic, gUG_SZ_W_R, gError)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175219:1#ERROR"}
+
+Group gUG_Flur_D	"Haustüre"				<frontdoor>	(gUG_Flur)
+Switch Door_UG_Flur_Battery					"UG Haustüre Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_Flur_D, gBatteryState)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175183:0#LOWBAT"}
+Number Door_UG_Flur_Signal					"UG Haustüre Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_Flur_D, gSignal)	{ channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175183:0#SIGNAL_STRENGTH"}
+Contact Door_UG_Flur_State					"UG Haustüre [MAP(hmContact.map):%s]"			<frontdoor>	(gHomematic, gUG_Flur_D, gDoors)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175183:1#STATE"}
+String Door_UG_Flur_Error					"UG Haustüre Fehler [%s]"						<smiley>	(gHomematic, gUG_Flur_D, gError)	    { channel = "homematic:HM-Sec-SCo:MEQ0461274:LEQ1175183:1#ERROR"}
+
+Group gUG_Kueche_W	"Fenster"				<contact>	(gUG_Kueche)
+Switch Window_UG_Kueche_Battery				"UG Küche Batterie [MAP(hmBattery.map):%s]"		<battery>	(gHomematic, gUG_Kueche_W, gBatteryState)	{ channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2059183:0#LOWBAT"}
+Number Window_UG_Kueche_Signal				"UG Küche Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_Kueche_W, gSignal)	{ channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2059183:0#SIGNAL_STRENGTH"}
+Contact Window_UG_Kueche_State				"UG Küche Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gUG_Kueche_W, gWindows)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2059183:1#STATE"}
+String Window_UG_Kueche_Error				"UG Küche Fehler [%s]"							<smiley>	(gHomematic, gUG_Kueche_W, gError)	        { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2059183:1#ERROR"}
+
+Group gUG_WZ_W_O_L	"Fenster"				<contact>	(gUG_WZ)
+Switch Window_UG_WZ_O_L_Battery				"UG WZ Ost links Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_WZ_W_O_L, gBatteryState)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058672:0#LOWBAT"}
+Number Window_UG_WZ_O_L_Signal				"UG WZ Ost links Kontakt Signalstärke [MAP(hmSignal.map):%d]"   <network>	(gHomematic, gUG_WZ_W_O_L, gSignal)	{ channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058672:0#SIGNAL_STRENGTH"}
+Contact Window_UG_WZ_O_L_State				"UG WZ Ost links Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gUG_WZ_W_O_L, gWindows)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058672:1#STATE"}
+String Window_UG_WZ_O_L_Error				"UG WZ Ost links Fehler [%s]"							<smiley>	(gHomematic, gUG_WZ_W_O_L, gError)	        { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058672:1#ERROR"}
+
+Group gUG_WZ_W_O_R	"Fenster"				<contact>	(gUG_WZ)
+Switch Window_UG_WZ_O_R_Battery				"UG WZ Ost rechts Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_WZ_W_O_R, gBatteryState)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058684:0#LOWBAT"}
+Number Window_UG_WZ_O_R_Signal				"UG WZ Ost rechts Kontakt Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, gUG_WZ_W_O_R, gSignal)	{ channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058684:0#SIGNAL_STRENGTH"}
+Contact Window_UG_WZ_O_R_State				"UG WZ Ost rechts Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gUG_WZ_W_O_R, gWindows)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058684:1#STATE"}
+String Window_UG_WZ_O_R_Error				"UG WZ Ost rechts Fehler [%s]"							<smiley>	(gHomematic, gUG_WZ_W_O_R, gError)	        { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058684:1#ERROR"}
+
+Group gUG_WZ_W_S	"Fenster"				<contact>	(gUG_WZ)
+Switch Window_UG_WZ_S_Battery				"UG WZ Süd Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, gUG_WZ_W_S, gBatteryState)	            { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058626:0#LOWBAT"}
+Number Window_UG_WZ_S_Signal				"UG WZ Süd Kontakt Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, gUG_WZ_W_S, gSignal)	    { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058626:0#SIGNAL_STRENGTH"}
+Contact Window_UG_WZ_S_State				"UG WZ Süd Fenster [MAP(hmContact.map):%s]"		<window>	(gHomematic, gUG_WZ_W_S, gWindows)	                { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058626:1#STATE"}
+String Window_UG_WZ_S_Error					"UG WZ Süd Fehler [%s]"							<smiley>	(gHomematic, gUG_WZ_W_S, gError)	                { channel = "homematic:HM-Sec-SC-2:MEQ0461274:OEQ2058626:1#ERROR"}
+
+// Rauchmelder
+Group Smoke_DG_SW_S			"DG SW Rauchmelder"		<fire>	(gDG_SWzimmer)
+Switch Smoke_DG_SW_Battery					"DG SW Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_DG_SW_S, gBatteryState)	    { channel = "homematic:HM-Sec-SD-2:MEQ0461274:SEQ1987456:0#LOWBAT"}
+Switch Smoke_DG_SW_State					"DG SW Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_DG_SW_S, gFire)		        { channel = "homematic:HM-Sec-SD-2:MEQ0461274:SEQ1987456:1#STATE"}
+Number Smoke_DG_SW_Signal					"DG SW Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_DG_SW_S, gSignal)	    { channel = "homematic:HM-Sec-SD-2:MEQ0461274:SEQ1987456:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_Brenner_S	"Rauchmelder Heizung"	<fire>	(gUG_Keller)
+Switch Smoke_UG_Brenner_Battery				"Brenner Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Brenner_S, gBatteryState)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388917:0#LOWBAT"}
+Switch Smoke_UG_Brenner_State				"Brenner Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Brenner_S, gFire)		    { channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388917:1#STATE"}
+Number Smoke_UG_Brenner_Signal				"Brenner Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, Smoke_UG_Brenner_S, gSignal)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388917:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_Hobby_S		"Rauchmelder Hobbyraum"	<fire>	(gUG_Keller)
+Switch Smoke_UG_Hobby_Battery				"Hobby Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Hobby_S, gBatteryState)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:0#LOWBAT"}
+Switch Smoke_UG_Hobby_State					"Hobby Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Hobby_S, gFire)		    { channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:1#STATE"}
+Number Smoke_UG_Hobby_Signal				"Hobby Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_Hobby_S, gSignal)		{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_Keller_S		"Rauchmelder Keller"	<fire>	(gUG_Keller)
+Switch Smoke_UG_Keller_Battery				"Keller Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Keller_S, gBatteryState)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388481:0#LOWBAT"}
+Switch Smoke_UG_Keller_State				"Keller Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Keller_S, gFire)		    { channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388481:1#STATE"}
+Number Smoke_UG_Keller_Signal				"Keller Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, Smoke_UG_Keller_S, gSignal)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388481:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_Flur_S		"Rauchmelder UG Flur"	<fire>	(gUG_Flur)
+Switch Smoke_UG_Flur_Battery				"UG Flur Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Flur_S, gBatteryState)	{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:0#LOW_BAT"}
+Switch Smoke_UG_Flur_State					"UG Flur Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Flur_S, gFire)		    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:1#SMOKE_DETECTOR_ALARM_STATUS"}
+Number Smoke_UG_Flur_Signal					"UG Flur Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, Smoke_UG_Flur_S, gSignal)	    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_SZ_S			"Rauchmelder UG SZ"		<fire>	(gUG_SZ)
+Switch Smoke_UG_SZ_Battery					"UG SZ Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_SZ_S, gBatteryState)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:0#LOW_BAT"}
+Switch Smoke_UG_SZ_State					"UG SZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_SZ_S, gFire)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:1#SMOKE_DETECTOR_ALARM_STATUS"}
+Number Smoke_UG_SZ_Signal					"UG SZ Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_SZ_S, gSignal)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:0#SIGNAL_STRENGTH"}
+
+Group Smoke_UG_WZ_S			"Rauchmelder UG WZ"		<fire>	(gUG_WZ)
+Switch Smoke_UG_WZ_Battery					"UG WZ Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_WZ_S, gBatteryState)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:0#LOW_BAT"}
+Switch Smoke_UG_WZ_State					"UG WZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_WZ_S, gFire)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:1#SMOKE_DETECTOR_ALARM_STATUS"}
+Number Smoke_UG_WZ_Signal					"UG WZ Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_WZ_S, gSignal)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:0#SIGNAL_STRENGTH"}
+

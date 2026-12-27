@@ -1,0 +1,24 @@
+
+rule "Rollläden auf"
+when
+	Item ShuttersOpen received command ON
+then
+	callScript("ShutterOpen")
+	ShuttersOpen.postUpdate(OFF)
+end	
+
+rule "Rollläden zu"
+when
+	Item ShuttersClose received command OFF
+then
+	callScript("ShutterClose")
+	ShuttersClose.postUpdate(ON)
+end	
+
+rule "Initialisieren der Rollläden Schalter"
+when
+	System started
+then
+	ShuttersOpen.postUpdate(OFF)
+	ShuttersClose.postUpdate(ON)
+end	

@@ -1,0 +1,20 @@
+Group gAstro	"Astromonische Daten"	<eclipse>
+
+/* Date and Time */
+DateTime DateAndTime		"Datum und Zeit [%1$tA, %1$td. %1$tB %1$tY -- %1$tR]"	<time>
+
+String Sunrise_set_Time		"Sonne [%s]" 				<sun>
+DateTime Sunrise_Time		"Sonnenaufgang [%1$tR]"		<sunrise>	(gAstro)	{channel="astro:sun:home:rise#start"}
+DateTime Sunset_Time    	"Sonnenuntergang [%1$tR]"	<sunset>	(gAstro)	{channel="astro:sun:home:set#end"}
+
+String Moonrise_set_Time	"Mond [%s]" 				<moon>
+DateTime Moonrise_Time   	"Mondaufgang [%1$tR]"		<moon>		(gAstro)	{channel="astro:moon:home:rise#start"}
+DateTime Moonset_Time    	"Monduntergang [%1$tR]"		<moon>		(gAstro)	{channel="astro:moon:home:set#end"}
+
+// schedules a event at sunrise/sunset
+Switch Sunrise_Event		(gAstro)	{channel="astro:sun:home:rise#start"}
+Switch Sunset_Event			(gAstro)	{channel="astro:sun:home:set#end"}
+
+// azimuth and elevation
+Number   Azimuth        	"Azimuth [%.2f°]"     		<sunrise>	(gAstro)	{channel="astro:sun:home:position#azimuth"}
+Number   Elevation      	"Elevation [%.2f°]"   		<sunrise>	(gAstro)	{channel="astro:sun:home:position#elevation"}

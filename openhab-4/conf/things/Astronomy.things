@@ -1,0 +1,2 @@
+astro:sun:home  [ geolocation="48.850336707351715,8.93706161650014,400", interval=60 ]
+astro:moon:home [ geolocation="48.850336707351715,8.93706161650014,400", interval=60 ]

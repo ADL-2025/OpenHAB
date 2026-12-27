@@ -1,0 +1,7 @@
+Thing mail:smtp:vodafoneSmtp [ 
+	hostname="smtp.vodafonemail.de", 
+	sender="openhab.kaske@vodafonemail.de", 
+	security="SSL", 
+	port="587",
+	username="axel.kaske@vodafone.de", 
+	password="qahbem-8wabbe-Gafzum" ]

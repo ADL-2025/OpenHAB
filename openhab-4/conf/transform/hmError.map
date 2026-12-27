@@ -1,0 +1,16 @@
+0=kein Fehler
+1=Ventil klemmt
+2=Bereich zu groß
+3=Bereich zu klein
+4=Kommunikationsfehler
+5=...
+-=Unbekannt
+
+NO_FAULT=kein Fehler
+VALVE_TIGHT=Ventil klemmt
+ADJUSTING_RANGE_TOO_LARGE=Bereich zu groß
+ADJUSTING_RANGE_TOO_SMALL=Bereich zu klein
+COMMUNICATION_ERROR=Kommunikationsfehler
+
+NO_ERROR=kein Fehler
+SABOTAGE=Sabotage

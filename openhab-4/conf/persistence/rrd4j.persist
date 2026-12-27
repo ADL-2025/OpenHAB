@@ -1,0 +1,31 @@
+// persistence strategies have a name and a definition and are referred to in the "Items" section
+Strategies {
+	// for rrd charts, we need a cron strategy of one minute
+	everyMinute : "0 * * * * ?"
+	everyDay : "0 0 0 * * ?"
+}
+
+Items {
+	LifeSimulation,DarkBright,IntrusionDetection,SunProtection : strategy = everyChange, everyMinute, restoreOnStartup
+	
+	// let's only store values in rrd
+	// storage to be done every minute!!
+	WeatherTemperature, WeatherHumidity, WeatherPressure : strategy = everyMinute, restoreOnStartup
+	WeatherTempMaxDay,  WeatherTempMinDay   : strategy = everyMinute, restoreOnStartup
+	WeatherTempMaxYear, WeatherTempMinYear  : strategy = everyMinute, restoreOnStartup
+	WeatherTempMaxEver, WeatherTempMinEver  : strategy = everyMinute, restoreOnStartup
+	WeatherRainCounter, WeatherRainPerYear, WeatherRainPerHour, WeatherRaining : strategy = everyMinute, restoreOnStartup
+	WeatherWindSpeed, WeatherWindDirection : strategy = everyMinute, restoreOnStartup
+	WeatherBrightness, WeatherSunshineDuration, WeatherSunshineDurationToday, WeatherLux : strategy = everyMinute, restoreOnStartup
+	WeatherTempMinDateYear, WeatherTempMaxDateYear, WeatherTempMinDateEver, WeatherTempMaxDateEver : strategy = everyMinute, everyChange, restoreOnStartup
+
+	Cistern_LevelRaw, Cistern_Level, Cistern_Percent, Cistern_m3, Cistern_LevelRawMax, Cistern_LevelRawMin : strategy = everyMinute, everyChange, restoreOnStartup
+	SB_SOC, SB_PVpower, SB_PowerConsumption, SB_ChargingRaw, SB_PVinjectionRaw, SB_Charging, SB_UnCharging, SB_GridFeedIn, SB_GridSupply : strategy = everyMinute, restoreOnStartup
+	SB_PVpowerToday, SB_PVpowerPerYear, SB_ConsumptionEverMax : strategy = everyMinute, restoreOnStartup
+	SB_PVenergyToday, SB_PVenergyPerYear, SB_PVenergyEverMax : strategy = everyMinute, restoreOnStartup
+	SB_ConsumptionToday, SB_ConsumptionPerYear, SB_PVpowerEverMax : strategy = everyMinute, restoreOnStartup
+	SB_ConsumptionPeakToday, SB_ConsumptionPeakPerYear, SB_ConsumptionPeakEverMax : strategy = everyMinute, restoreOnStartup
+
+	Heating_UG_Bad_GetTemp, Heating_UG_SZ_GetTemp, Heating_UG_Flur_GetTemp, Heating_UG_Kueche_GetTemp, Heating_UG_WZ_O_GetTemp, Heating_UG_WZ_S_GetTemp : strategy = everyMinute
+	gTemperature : strategy = everyMinute
+}

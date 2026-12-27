@@ -1,0 +1,6 @@
+Heating_UG_Bad_SetModeAuto.sendCommand(ON)
+Heating_UG_SZ_SetModeAuto.sendCommand(ON)
+Heating_UG_Flur_SetModeAuto.sendCommand(ON)
+Heating_UG_Kueche_SetModeAuto.sendCommand(ON)
+Heating_UG_WZ_O_SetModeAuto.sendCommand(ON)
+Heating_UG_WZ_S_SetModeAuto.sendCommand(ON)

@@ -1,0 +1,93 @@
+rule "create owm weather station"
+when
+    System started
+then
+	var String retString 
+	var String URLstation="http://api.openweathermap.org/data/3.0/stations?appid=38af7620355f6cb7712114947592519a"
+	retString = sendHttpGetRequest(URLstation)
+	logInfo("EXTRA","OWM: API sent: "+URLstation)
+	logInfo("EXTRA","OWM: API return: "+retString)
+	WeatherChartPeriod.postUpdate(2.intValue)
+end
+
+rule "owm post weather data"
+when
+    Time cron "0 */5 * * * ?" or
+    System started
+then
+	//var Number timeNow = now().getMillis() / 1000 //time has to be in seconds
+	var Number timeNow = now.toInstant().toEpochMilli() / 1000 //time has to be in seconds
+	var String retString 
+	var String URLmeasurement="http://api.openweathermap.org/data/3.0/measurements?appid=38af7620355f6cb7712114947592519a"
+	var reqString = '[{"station_id":"5c2e8fd86c634e000131b1da","dt":'+timeNow
+    
+    if(WeatherTemperature.state !== NULL) {
+    	reqString = reqString + ',"temperature":' + (WeatherTemperature.state as DecimalType)
+    }
+    if(WeatherWindSpeed.state !== NULL) {
+    	reqString = reqString + ',"wind_speed":' + ((WeatherWindSpeed.state as DecimalType) / 3.6)
+    }
+    if(WeatherWindDirection.state !== NULL) {
+    	reqString = reqString + ',"wind_deg":' + (WeatherWindDirection.state as DecimalType)
+    }
+    if(WeatherHumidity.state !== NULL) {
+    	reqString = reqString + ',"humidity":' + (WeatherHumidity.state as DecimalType)
+    }
+    if(WeatherRainPerHour.state !== NULL) {
+    	reqString = reqString + ',"rain_1h":' + (WeatherRainPerHour.state as DecimalType)
+    }
+    
+    reqString = reqString + '}]'
+    
+	retString = sendHttpPostRequest(URLmeasurement,"application/json",reqString)
+	logInfo("EXTRA","OWM: API sent: "+URLmeasurement+reqString)
+	logInfo("EXTRA","OWM: API return: "+retString)	
+end
+
+/*
+WeissachNE1Germany
+38af7620355f6cb7712114947592519a
+
+http://api.openweathermap.org/data/3.0/stations?appid=38af7620355f6cb7712114947592519a{"external_id":"WEISSACH_GERMANY_NE","name":"private%20weather%20station%20NE%20of%20Weissach,%20Germany","latitude":48.84766,"longitude":8.92534,"altitude":380}
+
+OWM: API sent: http://api.openweathermap.org/data/3.0/stations?appid=38af7620355f6cb7712114947592519a{"external_id":"WeissachNE1Germany","name":"private weather station NE of Weissach, Germany","latitude":48.84766,"longitude":8.92534,"altitude":380}
+OWM: API return: {
+"ID":"5c2e8fd86c634e000131b1da",
+"updated_at":"2019-01-03T22:42:32.884284142Z",
+"created_at":"2019-01-03T22:42:32.884284121Z",
+"user_id":"596378d60c1a77000851ff54",
+"external_id":"WeissachNE1Germany",
+"name":"private weather station NE of Weissach, Germany",
+"latitude":48.84766,
+"longitude":8.92534,
+"altitude":380,
+"rank":10,
+"source_type":5}
+
+OWM: API sent: http://api.openweathermap.org/data/3.0/stations?appid=38af7620355f6cb7712114947592519a
+OWM: API return: [{
+"id":"5c2e8fd86c634e000131b1da",
+"created_at":"2019-01-03T22:42:32.884Z",
+"updated_at":"2019-01-03T22:42:32.884Z",
+"external_id":"WeissachNE1Germany",
+"name":"private weather station NE of Weissach, Germany",
+"longitude":8.92534,
+"latitude":48.84766,
+"altitude":380,
+"rank":10}]
+
+OWM: API sent: http://api.openweathermap.org/data/3.0/measurements?appid=38af7620355f6cb7712114947592519a{
+"station_id":"5c2e8fd86c634e000131b1da",
+"dt":1546556463,
+"temperature":0.20,
+"wind_speed":2.40,
+"wind_deg":270,
+"humidity":88,
+"rain_1h":0.000000}
+
+to get the current unix time 
+https://www.unixtimestamp.com/index.php
+to see stored measurements
+http://api.openweathermap.org/data/3.0/measurements?appid=38af7620355f6cb7712114947592519a&station_id=5c2e8fd86c634e000131b1da&type=m&limit=30&from=1546590048&to=1546596048
+ 
+*/
