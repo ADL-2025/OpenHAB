@@ -45,11 +45,11 @@ Number:Temperature WeatherTempMin 	"Min Temp heute [%.1f %unit%]"	<temperature_c
 Number:Temperature WeatherTempMax	"Max Temp heute [%.1f %unit%]"	<temperature_hot>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#max-temperature" }
 String WeatherConditionToday		"Wetterprognose heute [%s]"		<owmweather> 		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#condition" }
 String WeatherConditionIDToday		"Wetterprognose ID heute [%s]"	<owmweather> 		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastToday#condition-id" }
-String WeatherConditionForscast	"Wetterprognose morgen [%s]"		<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition" }
-String WeatherConditionIDForscast	"Wetterprognose ID morgen [%s]"	<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition-id" }
-Image WeatherIconForscast		"Wetter Icon morgen [%s]"								(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#icon" }
-Number:Temperature WeatherTempMinForscast 	"Min Temp morgen [%.1f %unit%]"	<temperature_cold>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#min-temperature" }
-Number:Temperature WeatherTempMaxForscast	"Max Temp morgen [%.1f %unit%]"	<temperature_hot>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#max-temperature" }
+String WeatherConditionForecast	"Wetterprognose morgen [%s]"		<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition" }
+String WeatherConditionIDForecast	"Wetterprognose ID morgen [%s]"	<owmweather>		(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#condition-id" }
+Image WeatherIconForecast		"Wetter Icon morgen [%s]"								(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#icon" }
+Number:Temperature WeatherTempMinForecast 	"Min Temp morgen [%.1f %unit%]"	<temperature_cold>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#min-temperature" }
+Number:Temperature WeatherTempMaxForecast	"Max Temp morgen [%.1f %unit%]"	<temperature_hot>	(gOpenWeatherMap, gWeather)		{ channel="openweathermap:weather-and-forecast:api:local:forecastTomorrow#max-temperature" }
 
 DateTime WeatherTempMinDateYear "Jahres Min Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	
 DateTime WeatherTempMaxDateYear "Jahres Max Temp [%1$td.%1$tm.%1$tY %1$tH:%1$tM]"		<calendar>		(gWeather)	

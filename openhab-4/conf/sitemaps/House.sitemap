@@ -8,7 +8,7 @@ sitemap House label="Hauptmenu"
 			Frame {
 				Text item=WeatherConditionToday  icon="owmweather"
 
-				Text item=WeatherConditionForscast  icon="owmweather"
+				Text item=WeatherConditionForecast  icon="owmweather"
 
 				Text item=WeatherTemperature	valuecolor=[WeatherTemperature=="NULL"="lightgray",WeatherTemperature>35="red",>25="orange",>15="green",>5="aqua",<=5="blue"] {
 					Frame {
