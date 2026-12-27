@@ -1,1 +1,6 @@
 .DS_Store
+
+# Local secret configuration — do not commit
+openhab-4/conf/things/OpenWeatherMap.local.things
+openhab-4/conf/things/mail.local.things
+openhab-4/conf/rules/WeatherStation.local.rules
