@@ -20,7 +20,7 @@ Items {
 	WeatherTempMinDateYear, WeatherTempMaxDateYear, WeatherTempMinDateEver, WeatherTempMaxDateEver : strategy = everyMinute, everyChange, restoreOnStartup
 
 	Cistern_LevelRaw, Cistern_Level, Cistern_Percent, Cistern_m3, Cistern_LevelRawMax, Cistern_LevelRawMin : strategy = everyMinute, everyChange, restoreOnStartup
-	SB_SOC, SB_PVpower, SB_PowerConsumption, SB_ChargingRaw, SB_PVinjectionRaw, SB_Charging, SB_UnCharging, SB_GridFeedIn, SB_GridSupply : strategy = everyMinute, restoreOnStartup
+	SB_SOC, SB_PVpower, SB_PowerConsumption, SB_Charging, SB_UnCharging, SB_GridFeedIn, SB_GridSupply : strategy = everyMinute, restoreOnStartup
 	SB_PVpowerToday, SB_PVpowerPerYear, SB_ConsumptionEverMax : strategy = everyMinute, restoreOnStartup
 	SB_PVenergyToday, SB_PVenergyPerYear, SB_PVenergyEverMax : strategy = everyMinute, restoreOnStartup
 	SB_ConsumptionToday, SB_ConsumptionPerYear, SB_PVpowerEverMax : strategy = everyMinute, restoreOnStartup
