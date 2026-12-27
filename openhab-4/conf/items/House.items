@@ -35,7 +35,7 @@ Group:Number:AVG 				gTemperature	"Raumtemperatur (Ø) [%.1f °C]" 		<temperatur
 Group:Contact:OR(OPEN, CLOSED) 	gDoors 			"Offene Türen [(%d)]"				<door>			(All)
 Group:Contact:OR(OPEN, CLOSED) 	gWindows 		"Offene Fenster [(%d)]"				<contact>		(All)
 Group:Rollershutter:OR(UP, DOWN)	gShutters	"Rollläden [(%d)]"					<rollershutter>	(All)
-Group:Contact:OR(OPEN, CLOSED)	gFire			"Rauchmelder [(%d)]"				<fire>			(All)
+Group:Switch:OR(ON, OFF)		gFire			"Rauchmelder [(%d)]"				<fire>			(All)
 
 /* Bewohnt Simulation */
 Switch LifeSimulation	"Bewohnt Simulation"	<presence>

@@ -378,7 +378,7 @@ Number Smoke_UG_Brenner_Signal				"Brenner Rauchmelder Signalstärke [MAP(hmSign
 
 Group Smoke_UG_Hobby_S		"Rauchmelder Hobbyraum"	<fire>	(gUG_Keller)
 Switch Smoke_UG_Hobby_Battery				"Hobby Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Hobby_S, gBatteryState)	{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:0#LOWBAT"}
-Switch Smoke_UG_Hobby_State					"Hobby Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Hobby_S, gFire)		    { channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:1#STATE"}
+Switch Smoke_UG_Hobby_State				"Hobby Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Hobby_S, gFire)		    { channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:1#STATE"}
 Number Smoke_UG_Hobby_Signal				"Hobby Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_Hobby_S, gSignal)		{ channel = "homematic:HM-Sec-SD:MEQ0461274:LEQ0388477:0#SIGNAL_STRENGTH"}
 
 Group Smoke_UG_Keller_S		"Rauchmelder Keller"	<fire>	(gUG_Keller)
@@ -388,16 +388,16 @@ Number Smoke_UG_Keller_Signal				"Keller Rauchmelder Signalstärke [MAP(hmSignal
 
 Group Smoke_UG_Flur_S		"Rauchmelder UG Flur"	<fire>	(gUG_Flur)
 Switch Smoke_UG_Flur_Battery				"UG Flur Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_Flur_S, gBatteryState)	{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:0#LOW_BAT"}
-Switch Smoke_UG_Flur_State					"UG Flur Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Flur_S, gFire)		    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:1#SMOKE_DETECTOR_ALARM_STATUS"}
+String Smoke_UG_Flur_State					"UG Flur Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_Flur_S)		    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:1#SMOKE_DETECTOR_ALARM_STATUS"}
 Number Smoke_UG_Flur_Signal					"UG Flur Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"	<network>	(gHomematic, Smoke_UG_Flur_S, gSignal)	    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DEF6:0#SIGNAL_STRENGTH"}
 
 Group Smoke_UG_SZ_S			"Rauchmelder UG SZ"		<fire>	(gUG_SZ)
 Switch Smoke_UG_SZ_Battery					"UG SZ Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_SZ_S, gBatteryState)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:0#LOW_BAT"}
-Switch Smoke_UG_SZ_State					"UG SZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_SZ_S, gFire)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:1#SMOKE_DETECTOR_ALARM_STATUS"}
+String Smoke_UG_SZ_State					"UG SZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_SZ_S)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:1#SMOKE_DETECTOR_ALARM_STATUS"}
 Number Smoke_UG_SZ_Signal					"UG SZ Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_SZ_S, gSignal)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995C469:0#SIGNAL_STRENGTH"}
 
 Group Smoke_UG_WZ_S			"Rauchmelder UG WZ"		<fire>	(gUG_WZ)
 Switch Smoke_UG_WZ_Battery					"UG WZ Rauchmelder Batterie [MAP(hmBattery.map):%s]"	<battery>	(gHomematic, Smoke_UG_WZ_S, gBatteryState)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:0#LOW_BAT"}
-Switch Smoke_UG_WZ_State					"UG WZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_WZ_S, gFire)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:1#SMOKE_DETECTOR_ALARM_STATUS"}
+String Smoke_UG_WZ_State					"UG WZ Rauchmelder [MAP(hmSmoke.map):%s]"		        <fire>		(gHomematic, Smoke_UG_WZ_S)			    { channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:1#SMOKE_DETECTOR_ALARM_STATUS"}
 Number Smoke_UG_WZ_Signal					"UG WZ Rauchmelder Signalstärke [MAP(hmSignal.map):%d]"		<network>	(gHomematic, Smoke_UG_WZ_S, gSignal)		{ channel = "homematic:HmIP-SWSD:MEQ0461274:000A5F2995DC6C:0#SIGNAL_STRENGTH"}
 

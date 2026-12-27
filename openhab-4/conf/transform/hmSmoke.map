@@ -4,4 +4,8 @@ OPEN=Rauch
 
 OFF=---
 ON=Rauch
+IDLE_OFF=---
+PRIMARY_ALARM=Rauch
+SECONDARY_ALARM=Rauch
+INTRUSION_ALARM=Einbruch
 NULL=Unbekannt

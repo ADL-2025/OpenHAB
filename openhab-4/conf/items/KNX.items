@@ -1,5 +1,5 @@
 Group gKNX	"KNX Objekte"	<knx>
-Group:Number:MAX gCistern 	"Zisterne [%d %%]"	<cistern>	(gOutdoor) 
+Group gCistern 	"Zisterne [%d %%]"	<cistern>	(gOutdoor) 
 
 /* Lights */
 Switch Light_DG_Alles				"DG Alle Lampen"	<light>	(gDG, gKNX)  					{ channel="knx:device:bridge:knx_device:Light_DG_Alles" } 
@@ -66,7 +66,7 @@ Switch Plug_DG_SWzimmer	 		"Amélie Steckdosen" 	<poweroutlet> (gDG_SWzimmer, gS
 Switch Plug_Aussen_Terrasse		"Steckdose Terrasse" 	<poweroutlet> (gOutdoor, gSockets, gKNX)			{ channel="knx:device:bridge:knx_device:Plug_Aussen_Terrasse" }
 Switch Aussen_Terrasse_Aus		"Terrassenlicht aus" 	<outdoorlight>	(gOutdoor, gKNX)					{ channel="knx:device:bridge:knx_device:Aussen_Terrasse_Aus" }
 Switch Aussen_Terrasse_Ein		"Terrassenlicht ein" 	<outdoorlight>	(gOutdoor, gKNX)					{ channel="knx:device:bridge:knx_device:Aussen_Terrasse_Ein" }
-Switch EG_HaustuerSchloss		"Haustürschloss öffnen" <lock> (gEG_Flur, gDoors, gKNX)						{ channel="knx:device:bridge:knx_device:EG_HaustuerSchloss" }
+Switch EG_HaustuerSchloss		"Haustürschloss öffnen" <lock> (gEG_Flur, gKNX)						        { channel="knx:device:bridge:knx_device:EG_HaustuerSchloss" }
 
 /* Rollershutters */
 Rollershutter Rollladen_WohnEsszimmer "Alle Rollläden"		<rollershutter>	(gShutters, gKNX) 				{ channel="knx:device:bridge:knx_device:Rollladen_WohnEsszimmer" }
