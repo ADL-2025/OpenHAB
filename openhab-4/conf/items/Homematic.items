@@ -117,7 +117,7 @@ String Heating_EG_Buero_Error	 			"EG Büro Fehler [%s]"					<smiley>		(gHomemat
 String Heating_EG_Buero_GetMode 			"EG Büro Mode [%s]"						<heating> 		(gHomematic, gEG_Buero_H, gMode)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#CONTROL_MODE" }
 Switch Heating_EG_Buero_SetModeAuto 		"EG Büro Auto Mode"										(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#AUTO_MODE" }
 Number:Temperature Heating_EG_Buero_SetModeManual 		"EG Büro Manuel Mode"		<heating>		(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#MANU_MODE" }
-//Number Heating_EG_Buero_SetModeBoost 		"EG Büro Boost Mode [%s]"				<heating>		(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#BOOST_MODE" }
+Number Heating_EG_Buero_SetModeBoost 		"EG Büro Boost Mode [%s]"				<heating>		(gHomematic, gEG_Buero_H)				{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:4#BOOST_MODE" }
 Number Heating_EG_Buero_Signal				"EG Büro Heizung Signalstärke [MAP(hmSignal.map):%d]"	<network>		(gHomematic, gEG_Buero_H, gSignal)		{ channel = "homematic:HM-CC-RT-DN:MEQ0461274:LEQ0846688:0#SIGNAL_STRENGTH"}
 
 Group gEG_Flur_H	"EG Flur Heizung"	<heating>	(gEG_Flur)

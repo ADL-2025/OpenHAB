@@ -1,12 +1,13 @@
 
 var boolean temphigh = false
 
+
 rule "If SunProtection is ON"
 when
 	Time cron "0 0/15 * * * ?"
 then
 	if (SunProtection.state == ON) {
-			Window_DG_Galerie.sendCommand(100.0) 
+		Window_DG_Galerie.sendCommand(100.0) 
 	}
 end
 

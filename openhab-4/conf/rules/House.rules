@@ -1,7 +1,18 @@
+import java.time.ZonedDateTime
 //import java.lang.String.*
 
 val HellDunkelThresshold = 50
 val mailActions = getActions("mail","mail:smtp:vodafoneSmtp")
+
+// First Advent is the Sunday on or before 3 December; include the previous Saturday.
+val isAdventlightActive = [ZonedDateTime current |
+	val adventYear = if (current.getMonthValue() == 1) current.getYear() - 1 else current.getYear()
+	val dec3 = current.withYear(adventYear).withMonth(12).withDayOfMonth(3).withHour(0).withMinute(0).withSecond(0).withNano(0)
+	val firstAdventSaturday = dec3.minusDays((dec3.getDayOfWeek().getValue() % 7) + 1)
+	// 7 January at 00:00 is exclusive, so 6 January is fully included.
+	val endExclusive = current.withYear(adventYear + 1).withMonth(1).withDayOfMonth(7).withHour(0).withMinute(0).withSecond(0).withNano(0)
+	!current.isBefore(firstAdventSaturday) && current.isBefore(endExclusive)
+]
 
 rule "If SunProtection is ON"
 when
@@ -10,22 +21,6 @@ then
 	if (SunProtection.state == ON) {
 		Window_DG_Galerie.sendCommand(100.0) 
 	}
-end
-
-
-rule "If SunProtection is switched to ON"
-when
-	Item SunProtection changed to ON
-then
-	// first close the window
-	Window_DG_Galerie.sendCommand(0.0)
-	// then wait until closed
-	createTimer(now.plusSeconds(30.intValue)) [|
-		// if closed then close the shutter
-		Rollladen_DG_Galerie.sendCommand(100.0)
-		// and finally open the window
-		Window_DG_Galerie.sendCommand(100.0)
-	] 
 end
 
 
@@ -46,6 +41,7 @@ then
 	}
 end
 
+
 rule "EG_HaustuerSchloss to OPEN"
 when
 	Item EG_HaustuerSchloss changed to ON
@@ -54,7 +50,6 @@ then
 		EG_HaustuerSchloss.sendCommand(OFF)
 	] 
 end
-
 
 
 rule "initialize Dunstabzughaube to ON"
@@ -67,6 +62,7 @@ then
 	] 
 end
 
+
 rule "Dunstabzughaube to OFF"
 when
 	Item Plug_EG_Kueche changed to OFF
@@ -75,6 +71,7 @@ then
 		Plug_EG_Kueche.sendCommand(ON)
 	] 
 end
+
 
 rule "Dunstabzughaube to ON"
 when
@@ -136,6 +133,7 @@ then
 		logInfo("INFO","DarkBright is set to OFF")
 	}
 end
+
 
 rule "reset DarkBright object"
 when
@@ -231,43 +229,58 @@ rule "Adventlight on in the morning"
 when
 	Time cron "0 30 5 * * ?"
 then
-	GarageAdventLight.sendCommand(ON)
-	Steckdose1.sendCommand(ON)
-	Steckdose2.sendCommand(ON)
-end
-
-rule "Adventlight on"
-when
-	Item DarkBright changed to OFF or
-	System started
-then
-	if(DarkBright.state == OFF) {
+	if (isAdventlightActive.apply(now)) {
 		GarageAdventLight.sendCommand(ON)
 		Steckdose1.sendCommand(ON)
 		Steckdose2.sendCommand(ON)
-	}
-end
-
-rule "Adventlight off"
-when
-	Item DarkBright changed to ON or
-	System started
-then
-	if(DarkBright.state == ON) {
+	} else {
 		GarageAdventLight.sendCommand(OFF)
 		Steckdose1.sendCommand(OFF)
 		Steckdose2.sendCommand(OFF)
 	}
 end
 
+
+rule "Adventlight on"
+when
+	Item DarkBright changed to OFF or
+	System started
+then
+	if (isAdventlightActive.apply(now) && (DarkBright.state == OFF)) {
+		GarageAdventLight.sendCommand(ON)
+		Steckdose1.sendCommand(ON)
+		Steckdose2.sendCommand(ON)
+	} else {
+		GarageAdventLight.sendCommand(OFF)
+		Steckdose1.sendCommand(OFF)
+		Steckdose2.sendCommand(OFF)
+	}
+end
+
+
+rule "Adventlight off"
+when
+	Item DarkBright changed to ON or
+	System started
+then
+	if (!isAdventlightActive.apply(now) || (DarkBright.state == ON)) {
+		GarageAdventLight.sendCommand(OFF)
+		Steckdose1.sendCommand(OFF)
+		Steckdose2.sendCommand(OFF)
+	}
+end
+
+
 rule "Adventlight off at midnight"
 when
 	Time cron "0 0 0 * * ?"
 then
+	// Keep switching off outside the period, especially at the end on 7 January.
 	GarageAdventLight.sendCommand(OFF)
 	Steckdose1.sendCommand(OFF)
 	Steckdose2.sendCommand(OFF)
 end
+
 
 rule "Garage Links Taster"
 when
@@ -278,6 +291,7 @@ then
 	] 
 	
 end	
+
 
 rule "Garage Rechts Taster"
 when
