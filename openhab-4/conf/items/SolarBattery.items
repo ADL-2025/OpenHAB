@@ -1,7 +1,7 @@
 Group	gSolarBattery		"SolarBattery"			<battery>
 Group	gSBCchart			"SolarBatteryChart"		<battery>
 Group	gSBPowerchart		"SolarPowerChart"		<battery>
-Group	gSBPowerMaxchart	"SolarPowerMacChart"	<battery>
+Group	gSBPowerMaxchart	"SolarPowerMaxChart"	<battery>
 
 /*
 Number:Energy Consumption { channel="sonnen:sonnenbattery:solarbat:consumption" }
